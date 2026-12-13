@@ -1,25 +1,26 @@
 {
-  "name": "crystal-studio-labs-portal",
-  "type": "module",
-  "version": "1.0.0",
+  "name": "crystal-studio-labs",
   "private": true,
-  "description": "Official developer platform and repository catalog for Crystal Studio Labs",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Crystal Studio Labs — Developer Studio & Experiments Lab",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "node scripts/fetch-github-stats.mjs && astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "validate:data": "node scripts/validate-data.mjs",
-    "fetch:stats": "node scripts/fetch-github-stats.mjs",
-    "test": "npm run validate:data"
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.2.1",
-    "astro": "^5.4.1"
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
-    "@types/node": "^22.13.9",
-    "typescript": "^5.8.2"
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.8.2",
+    "vite": "^6.1.0"
   }
 }
