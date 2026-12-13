@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FolderGit2, Lock, Unlock } from 'lucide-react';
+import { ArrowUpRight, FolderGit2, Lock, Unlock } from 'lucide-react';
 
 const PROJECT_TIERS = [
   {
@@ -63,22 +63,79 @@ export function ProjectsPage() {
         ))}
       </div>
 
+      <div style={{ marginBottom: '1.5rem' }}>
+        <article
+          className="liquid-glass-elevated"
+          style={{
+            padding: '1.9rem',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1rem'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+              <span className="glass-pill">OPEN SOURCE</span>
+              <span className="glass-pill">WEB • DESKTOP • MOBILE</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <a
+                href="https://ink-md.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-pill"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#ffffff', textDecoration: 'none' }}
+              >
+                Live App <ArrowUpRight size={14} />
+              </a>
+              <a
+                href="https://github.com/Crystal-Studio-Labs/InkMD"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-pill"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#ffffff', textDecoration: 'none' }}
+              >
+                GitHub <ArrowUpRight size={14} />
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h2 style={{ fontSize: '1.5rem', letterSpacing: '-0.025em', marginBottom: '0.45rem' }}>
+              InkMD
+            </h2>
+            <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: 720 }}>
+              A local-first Markdown editor featuring CodeMirror 6, KaTeX math, lazy Mermaid diagrams,
+              offline-ready PWA support, and optional two-way Google Drive sync across Web and Flutter
+              (Desktop &amp; Mobile).
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+            {['React 19', 'TypeScript', 'Vite 6', 'CodeMirror 6', 'Tailwind CSS', 'Flutter'].map((tech) => (
+              <span key={tech} className="glass-pill" style={{ fontSize: '0.75rem', opacity: 0.9 }}>
+                {tech}
+              </span>
+            ))}
+          </div>
+        </article>
+      </div>
+
       <div
-        className="liquid-glass-elevated"
+        className="liquid-card"
         style={{
-          padding: '2.25rem',
+          padding: '1.75rem',
           textAlign: 'center',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: '0.75rem'
+          gap: '0.6rem'
         }}
       >
-        <FolderGit2 size={24} color="#a855f7" />
-        <h3 style={{ fontSize: '1.2rem' }}>Project Catalog Updating</h3>
-        <p style={{ color: 'var(--text-secondary)', maxWidth: 520, fontSize: '0.93rem' }}>
-          We are currently curating our upcoming AI/ML, cybersecurity, cloud, and Linux releases
-          for this page.
+        <FolderGit2 size={22} color="#a855f7" />
+        <h3 style={{ fontSize: '1.1rem' }}>More Releases Incoming</h3>
+        <p style={{ color: 'var(--text-secondary)', maxWidth: 520, fontSize: '0.9rem' }}>
+          Additional AI/ML, cybersecurity, cloud, and Linux utilities are being curated for this catalog.
         </p>
       </div>
     </motion.div>
