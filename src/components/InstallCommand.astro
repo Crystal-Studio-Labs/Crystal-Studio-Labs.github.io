@@ -1,127 +1,120 @@
 ---
 interface Props {
   command: string;
-  prefix?: string;
+  label?: string;
 }
 
-const { command, prefix = '$' } = Astro.props;
+const { command, label = 'Install' } = Astro.props;
+const uid = `cmd-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
-<div class="install-command-wrap">
-  <div class="command-content">
-    <span class="cmd-prefix">{prefix}</span>
-    <code class="cmd-text">{command}</code>
+<div class="install-box">
+  {label && <span class="install-label mono">{label}</span>}
+  <div class="install-pill">
+    <span class="prompt mono" aria-hidden="true">$</span>
+    <code id={uid} class="cmd-text">{command}</code>
+    <button
+      type="button"
+      class="copy-btn"
+      data-copy-target={uid}
+      aria-label={`Copy command: ${command}`}
+    >
+      <span class="copy-label">Copy</span>
+    </button>
   </div>
-  <button 
-    type="button" 
-    class="copy-cmd-btn" 
-    data-copy={command}
-    aria-label={`Copy command: ${command}`}
-    title="Copy to clipboard"
-  >
-    <span class="copy-text">[COPY]</span>
-    <span class="copied-text" aria-hidden="true">[✓ COPIED]</span>
-  </button>
 </div>
 
+<script is:inline>
+  if (!window.__cslCopyBound) {
+    window.__cslCopyBound = true;
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+      const targetId = btn.getAttribute('data-copy-target');
+      const codeEl = targetId ? document.getElementById(targetId) : null;
+      if (!codeEl) return;
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent || '');
+        const lbl = btn.querySelector('.copy-label');
+        if (lbl) {
+          lbl.textContent = 'Copied ✓';
+          btn.classList.add('is-copied');
+          setTimeout(() => {
+            lbl.textContent = 'Copy';
+            btn.classList.remove('is-copied');
+          }, 1800);
+        }
+      } catch (_) {}
+    });
+  }
+</script>
+
 <style>
-  .install-command-wrap {
+  .install-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .install-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .install-pill {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    background-color: #07090d;
-    border: 2px solid var(--border-color);
-    padding: 0.65rem 0.875rem;
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    overflow-x: auto;
-    position: relative;
+    gap: 0.65rem;
+    padding: 0.55rem 0.6rem 0.55rem 0.95rem;
+    border-radius: var(--radius-md);
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
   }
 
-  [data-theme='light'] .install-command-wrap {
-    background-color: #0f172a;
-    border-color: #0f172a;
-  }
-
-  .command-content {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    overflow-x: auto;
-    white-space: nowrap;
-    color: #38bdf8;
-  }
-
-  .cmd-prefix {
-    color: var(--accent-cyan);
-    font-weight: 700;
+  .prompt {
+    color: var(--accent-blue);
+    font-size: 0.85rem;
     user-select: none;
   }
 
   .cmd-text {
-    font-family: var(--font-mono);
+    flex: 1;
+    font-size: 0.82rem;
+    color: #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
   }
 
-  .copy-cmd-btn {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    color: var(--text-primary);
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    padding: 0.3rem 0.6rem;
-    cursor: pointer;
+  .cmd-text::-webkit-scrollbar {
+    display: none;
+  }
+
+  .copy-btn {
     flex-shrink: 0;
-    min-height: 28px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s ease;
+    padding: 0.36rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
   }
 
-  .copy-cmd-btn:hover {
-    background-color: var(--accent-cyan);
-    color: #000000;
-    border-color: var(--accent-cyan);
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
   }
 
-  .copied-text {
-    display: none;
-  }
-
-  .copy-cmd-btn.copied {
-    background-color: var(--accent-green);
-    color: #000000;
-    border-color: var(--accent-green);
-  }
-
-  .copy-cmd-btn.copied .copy-text {
-    display: none;
-  }
-
-  .copy-cmd-btn.copied .copied-text {
-    display: inline-block;
+  .copy-btn.is-copied {
+    background: rgba(52, 211, 153, 0.22);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #6ee7b7;
   }
 </style>
-
-<script>
-  // Delegated Copy to Clipboard Script
-  document.addEventListener('click', (e) => {
-    const target = e.target as HTMLElement | null;
-    const btn = target?.closest('.copy-cmd-btn') as HTMLButtonElement | null;
-    if (!btn) return;
-
-    const textToCopy = btn.getAttribute('data-copy');
-    if (!textToCopy) return;
-
-    navigator.clipboard.writeText(textToCopy).then(() => {
-      btn.classList.add('copied');
-      setTimeout(() => {
-        btn.classList.remove('copied');
-      }, 2000);
-    }).catch(err => {
-      console.error('Failed to copy text: ', err);
-    });
-  });
-</script>

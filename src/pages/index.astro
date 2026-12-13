@@ -1,509 +1,583 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import FleetCharts from '../components/FleetCharts.astro';
-import site from '../../data/site.json';
+import InstallCommand from '../components/InstallCommand.astro';
 import projects from '../../data/projects.json';
+import site from '../../data/site.json';
 
-const featuredProjects = projects
-  .filter(p => p.featured)
-  .sort((a, b) => a.order - b.order);
+const sorted = [...projects].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+const featured = sorted.filter((p) => p.featured).slice(0, 6);
+const spotlight = sorted.slice(0, 3);
 
-const totalRepos = projects.length;
-const totalStars = projects.reduce((acc, p) => acc + (p.githubStats?.stars || 0), 0);
-const uniqueLanguages = [...new Set(projects.map(p => p.githubStats?.language).filter(Boolean))].length;
+const totalStars = projects.reduce((acc, p) => acc + (p.githubStats?.stars ?? 0), 0);
+const activeCount = projects.filter((p) => p.status === 'active').length;
+const languages = Array.from(
+  new Set(projects.map((p) => p.githubStats?.language).filter(Boolean))
+);
 ---
 
-<BaseLayout 
-  title={`${site.name} | Autonomous Systems & Tools`}
+<BaseLayout
+  title={`${site.name} — Experimental Developer Studio`}
   description={site.description}
 >
-  <!-- Hero Section with Tactical Boot Sequence -->
+  <!-- Hero Section -->
   <section class="hero-section">
-    <div class="container hero-container">
-      <div class="hero-content">
-        <div class="section-marker">00 // SYSTEM_INITIALIZATION</div>
-        
-        <h1 class="hero-title" data-glitch="CRYSTAL STUDIO LABS">
-          CRYSTAL STUDIO LABS
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-badge glass-pill glass-pill-accent">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>CRYSTAL STUDIO LABS · {projects.length} OPEN EXPERIMENTS</span>
+        </div>
+
+        <h1 class="hero-title">
+          Engineering <span class="gradient-text">Autonomous Systems</span> &amp; Developer Experiments.
         </h1>
-        
-        <p class="hero-tagline">
-          {site.tagline}
+
+        <p class="hero-subtitle">
+          {site.description}
         </p>
 
-        <p class="hero-description">
-          An independent open-source engineering collective dedicated to lightweight systems utilities, 
-          terminal environments, encrypted peer networks, and high-performance developer tools. 
-          Built with zero proprietary telemetry and strict resource ceilings.
-        </p>
-
-        <!-- Dual Action CTAs -->
-        <div class="hero-ctas">
-          <a href="/projects/" class="btn btn-primary">
-            <span>EXPLORE FLEET [{totalRepos} REPOS]</span>
-            <span aria-hidden="true">→</span>
+        <div class="hero-actions">
+          <a href="/projects/" class="glass-btn glass-btn-primary">
+            Explore Experiments
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
           </a>
-          <a href="/get-involved/" class="btn btn-secondary">
-            <span>GET INVOLVED // CONTRIBUTE</span>
-            <span aria-hidden="true">↗</span>
+          <a href={site.github} target="_blank" rel="noopener noreferrer" class="glass-btn">
+            GitHub Fleet ↗
           </a>
         </div>
       </div>
 
-      <!-- Cyber Terminal HUD Simulator -->
-      <div class="hero-terminal brutalist-card">
-        <div class="hud-corner hud-corner-tl"></div>
-        <div class="hud-corner hud-corner-tr"></div>
-        <div class="hud-corner hud-corner-bl"></div>
-        <div class="hud-corner hud-corner-br"></div>
-
-        <div class="term-header">
-          <div class="term-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
+      <!-- Interactive Liquid Glass Workbench -->
+      <div class="workbench liquid-glass-elevated">
+        <div class="workbench-bar">
+          <div class="window-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
           </div>
-          <span class="term-title">csl-kernel-daemon v2.4.0 [SH-TTY0]</span>
+          <div class="workbench-tabs" role="tablist" aria-label="Featured experiment quick preview">
+            {spotlight.map((item, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class={`wb-tab ${idx === 0 ? 'is-active' : ''}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-wb-index={idx}
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
+          <span class="mono wb-badge">LAB PREVIEW</span>
         </div>
 
-        <div class="term-body" id="boot-terminal">
-          <div class="term-line prompt-line">
-            <span class="term-prompt">$</span>
-            <span class="term-cmd">crystalsystem --audit --fleet-inspect</span>
-          </div>
-          <div class="term-line success-line">
-            <span class="term-prefix">[OK]</span>
-            <span>PROBER INITIALIZED: MEMORY ALLOCATED 14.2MB / 25.0MB CEILING</span>
-          </div>
-          <div class="term-line info-line">
-            <span class="term-prefix">[FLEET]</span>
-            <span>ALL {totalRepos} OPEN-SOURCE REPOSITORIES VERIFIED ONLINE</span>
-          </div>
-          <div class="term-line info-line">
-            <span class="term-prefix">[AUTH]</span>
-            <span>ED25519 ASYMMETRIC HANDSHAKE ESTABLISHED</span>
-          </div>
-          <div class="term-line info-line">
-            <span class="term-prefix">[TELEMETRY]</span>
-            <span>VERIFIED ZERO TRACKING PIXELS & ZERO VENDOR TELEMETRY</span>
-          </div>
-          <div class="term-line ready-line">
-            <span class="term-cursor">█</span>
-            <span>KERNEL LISTENING ON PORT 8443 (DECENTRALIZED_HUB)</span>
-          </div>
+        <div class="workbench-panels">
+          {spotlight.map((item, idx) => (
+            <div class={`wb-panel ${idx === 0 ? 'is-active' : ''}`} data-wb-panel={idx}>
+              <div class="wb-info">
+                <div class="wb-meta">
+                  <span class="glass-pill glass-pill-accent">{item.category}</span>
+                  <span class="glass-pill glass-pill-emerald">{item.status}</span>
+                  {item.githubStats?.language && (
+                    <span class="glass-pill">{item.githubStats.language}</span>
+                  )}
+                </div>
+                <h2 class="wb-title">{item.name}</h2>
+                <p class="wb-desc">{item.description}</p>
+                <div class="wb-links">
+                  <a href={`/projects/${item.id}/`} class="glass-btn glass-btn-primary">
+                    Open Experiment →
+                  </a>
+                  <a href={item.homepage} target="_blank" rel="noopener noreferrer" class="glass-btn">
+                    Source Repo
+                  </a>
+                </div>
+              </div>
+
+              <div class="wb-terminal">
+                {item.install && <InstallCommand command={item.install} label="Quick Install" />}
+                {item.usage && (
+                  <div class="usage-block">
+                    <span class="usage-label mono">Example Usage</span>
+                    <pre class="usage-code"><code>{item.usage}</code></pre>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Infinite Marquee Ticker -->
-  <div class="ticker-wrap" aria-label="Organization telemetry marquee">
-    <div class="ticker-move">
-      <div class="ticker-item"><span class="dot"></span> 18 OPEN-SOURCE REPOSITORIES</div>
-      <div class="ticker-item"><span class="dot"></span> STRICT &lt;25MB MEMORY CEILING</div>
-      <div class="ticker-item"><span class="dot"></span> ZERO VENDOR TELEMETRY</div>
-      <div class="ticker-item"><span class="dot"></span> 100% STATIC NATIVE HOSTING</div>
-      <div class="ticker-item"><span class="dot"></span> PERMISSIVE MIT LICENSES</div>
-      <div class="ticker-item"><span class="dot"></span> FREE DESKTOP SPECIFICATION COMPLIANT</div>
-      <div class="ticker-item"><span class="dot"></span> LIVE GITHUB REST API STREAM</div>
-      <!-- Duplicate for infinite seamless scroll -->
-      <div class="ticker-item"><span class="dot"></span> 18 OPEN-SOURCE REPOSITORIES</div>
-      <div class="ticker-item"><span class="dot"></span> STRICT &lt;25MB MEMORY CEILING</div>
-      <div class="ticker-item"><span class="dot"></span> ZERO VENDOR TELEMETRY</div>
-      <div class="ticker-item"><span class="dot"></span> 100% STATIC NATIVE HOSTING</div>
-      <div class="ticker-item"><span class="dot"></span> PERMISSIVE MIT LICENSES</div>
-      <div class="ticker-item"><span class="dot"></span> FREE DESKTOP SPECIFICATION COMPLIANT</div>
-      <div class="ticker-item"><span class="dot"></span> LIVE GITHUB REST API STREAM</div>
-    </div>
-  </div>
-
-  <!-- Metric Counters Dashboard -->
-  <section class="stats-section">
+  <!-- Studio Telemetry Strip -->
+  <section class="metrics-section">
     <div class="container">
-      <div class="stats-grid">
-        <div class="brutalist-card stat-card">
-          <div class="stat-number" data-count={totalRepos}>{totalRepos}</div>
-          <div class="stat-label">// TOTAL REPOSITORIES</div>
-          <div class="stat-desc">Open-source systems, tools, and libraries</div>
+      <div class="metrics-grid">
+        <div class="metric-card liquid-glass">
+          <span class="metric-value">{projects.length}</span>
+          <span class="metric-label mono">Open Experiments</span>
         </div>
-
-        <div class="brutalist-card stat-card">
-          <div class="stat-number" data-count={totalStars}>{totalStars}</div>
-          <div class="stat-label">// REAL GITHUB STARS</div>
-          <div class="stat-desc">Community verified via GitHub API</div>
+        <div class="metric-card liquid-glass">
+          <span class="metric-value">{activeCount}</span>
+          <span class="metric-label mono">Active Systems</span>
         </div>
-
-        <div class="brutalist-card stat-card">
-          <div class="stat-number" data-count={uniqueLanguages}>{uniqueLanguages}</div>
-          <div class="stat-label">// CORE LANGUAGES</div>
-          <div class="stat-desc">Shell, Python, TypeScript, JS, PowerShell</div>
+        <div class="metric-card liquid-glass">
+          <span class="metric-value">{totalStars}</span>
+          <span class="metric-label mono">Fleet Stars</span>
         </div>
-
-        <div class="brutalist-card stat-card">
-          <div class="stat-number">25MB</div>
-          <div class="stat-label">// STRICT MEMORY CEILING</div>
-          <div class="stat-desc">Zero memory leaks, ultra-low resource profile</div>
+        <div class="metric-card liquid-glass">
+          <span class="metric-value">{languages.length}</span>
+          <span class="metric-label mono">Core Languages</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Architectural Invariants -->
-  <section class="invariants-section">
+  <!-- Featured Experiments Bento Grid -->
+  <section class="studio-section">
     <div class="container">
-      <div class="section-marker">01 // CORE_ARCHITECTURAL_INVARIANTS</div>
-      <h2 class="section-title">ENGINEERING PRINCIPLES</h2>
-      <p class="section-lead">
-        Every system engineered by Crystal Studio Labs adheres to four strict architectural constraints. 
-        Zero bloat, zero native build chains, and complete transparency.
-      </p>
-
-      <div class="invariants-grid">
-        <div class="brutalist-card invariant-card">
-          <div class="invariant-num">INVARIANT_01</div>
-          <h3 class="invariant-title">Sub-25MB Memory Ceiling</h3>
-          <p class="invariant-desc">
-            All background daemons, monitoring probers, and CLI utilities are hard-limited to &lt;25MB RSS memory. 
-            Any pull request introducing memory creep or uncontrolled allocations is automatically rejected by our CI pipeline.
-          </p>
-        </div>
-
-        <div class="brutalist-card invariant-card">
-          <div class="invariant-num">INVARIANT_02</div>
-          <h3 class="invariant-title">Zero Native Build Bindings</h3>
-          <p class="invariant-desc">
-            Zero reliance on node-gyp, Python C-extensions, or platform-specific compile tools. 
-            Codebases must install and execute instantly across Linux, macOS, and Windows without build toolchains.
-          </p>
-        </div>
-
-        <div class="brutalist-card invariant-card">
-          <div class="invariant-num">INVARIANT_03</div>
-          <h3 class="invariant-title">100% Offline-First Resilience</h3>
-          <p class="invariant-desc">
-            Applications operate autonomously without external server dependencies. 
-            Client state is persisted locally via IndexedDB, SQLite, or POSIX flat files with zero loss during connectivity loss.
-          </p>
-        </div>
-
-        <div class="brutalist-card invariant-card">
-          <div class="invariant-num">INVARIANT_04</div>
-          <h3 class="invariant-title">Zero Synthetic Claims</h3>
-          <p class="invariant-desc">
-            We publish real benchmarks, real star counts, and factual capabilities. 
-            Zero fake testimonials, zero marketing buzzwords, and complete disclosure of experimental versus production software.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Flagship Featured Projects -->
-  <section class="projects-section">
-    <div class="container">
-      <div class="section-header-row">
+      <div class="section-header">
         <div>
-          <div class="section-marker">02 // FLAGSHIP_FLEET</div>
-          <h2 class="section-title">FEATURED OPEN-SOURCE TOOLS</h2>
-          <p class="section-lead">
-            High-impact utilities designed for developers, systems engineers, and Linux operators.
+          <span class="section-kicker">Featured Lab Builds</span>
+          <h2 class="section-title">Selected Studio Experiments</h2>
+          <p class="section-subtitle">
+            Production-grade utilities, decentralized networks, and developer SDKs crafted with zero-bloat engineering.
           </p>
         </div>
-        <a href="/projects/" class="btn btn-secondary view-all-btn">
-          <span>VIEW ALL {totalRepos} REPOS →</span>
-        </a>
+        <a href="/projects/" class="glass-btn">View All {projects.length} →</a>
       </div>
 
-      <div class="projects-grid">
-        {featuredProjects.map(project => (
-          <ProjectCard project={project} />
+      <div class="bento-grid">
+        {featured.map((project, index) => (
+          <div class={`bento-item ${index === 0 ? 'bento-span-2' : ''}`}>
+            <ProjectCard project={project} highlight={index === 0} />
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Fleet Telemetry & Charts -->
-  <section class="telemetry-section">
+  <!-- Studio Pillars -->
+  <section class="studio-section">
     <div class="container">
-      <div class="section-marker">03 // FLEET_ANALYTICS</div>
-      <h2 class="section-title">LIVE REPOSITORY TELEMETRY</h2>
-      <p class="section-lead">
-        Aggregated language distributions and star metrics derived directly from the official GitHub REST API.
-      </p>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Design &amp; Engineering Philosophy</span>
+          <h2 class="section-title">Built for Speed, Clarity &amp; Autonomy</h2>
+        </div>
+      </div>
 
-      <FleetCharts />
+      <div class="pillars-grid">
+        <article class="pillar-card liquid-card">
+          <div class="pillar-icon">⚡</div>
+          <h3>Zero-Overhead Systems</h3>
+          <p>
+            Lightweight POSIX tools, native Linux utilities, and lean runtimes engineered to respect every megabyte of memory.
+          </p>
+        </article>
+        <article class="pillar-card liquid-card">
+          <div class="pillar-icon">🔐</div>
+          <h3>Local-First &amp; Private</h3>
+          <p>
+            Ephemeral memory-only routing, zero proprietary telemetry, and open-source transparency across every repository.
+          </p>
+        </article>
+        <article class="pillar-card liquid-card">
+          <div class="pillar-icon">✦</div>
+          <h3>Tactile Developer UX</h3>
+          <p>
+            Clean command-line ergonomics paired with optical Liquid Glass interfaces designed for focus and precision.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collaborate Callout -->
+  <section class="studio-section cta-section">
+    <div class="container">
+      <div class="cta-glass liquid-glass-elevated">
+        <div class="cta-content">
+          <span class="section-kicker">Open Source Collective</span>
+          <h2 class="cta-title">Build the next experiment with us.</h2>
+          <p class="cta-desc">
+            Explore our repositories, open an issue, or contribute directly to Crystal Studio Labs.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="/get-involved/" class="glass-btn glass-btn-primary">Get Involved</a>
+          <a href="/about/" class="glass-btn">About the Studio</a>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
+<script is:inline>
+  (function () {
+    const tabs = document.querySelectorAll('.wb-tab');
+    const panels = document.querySelectorAll('.wb-panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = tab.getAttribute('data-wb-index');
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-wb-index') === idx;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('is-active', p.getAttribute('data-wb-panel') === idx);
+        });
+      });
+    });
+  })();
+</script>
+
 <style>
-  /* Hero Styles */
   .hero-section {
-    padding: 4.5rem 0 3.5rem;
-    border-bottom: var(--border-thick);
-    background-color: var(--bg-primary);
+    padding: 3.5rem 0 2.5rem;
   }
 
-  .hero-container {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
+  .hero-inner {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 3.25rem;
+    display: flex;
+    flex-direction: column;
     align-items: center;
   }
 
-  @media (min-width: 1024px) {
-    .hero-container {
-      grid-template-columns: 1.15fr 0.85fr;
-    }
+  .hero-badge {
+    margin-bottom: 1.5rem;
+    padding: 0.4rem 0.95rem;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    box-shadow: 0 0 12px var(--accent-blue);
   }
 
   .hero-title {
-    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-size: clamp(2.5rem, 6vw, 4.35rem);
     font-weight: 800;
-    line-height: 1.05;
-    margin-bottom: 1rem;
-    letter-spacing: -0.02em;
-    position: relative;
-  }
-
-  /* Glitch Effect on Title */
-  .hero-title:hover {
-    text-shadow: 2px 0 var(--accent-cyan), -2px 0 var(--accent-danger);
-    transition: text-shadow 0.1s ease;
-  }
-
-  .hero-tagline {
-    font-family: var(--font-mono);
-    font-size: clamp(0.9rem, 2vw, 1.1rem);
-    font-weight: 700;
-    color: var(--accent-cyan);
+    letter-spacing: -0.04em;
+    line-height: 1.06;
     margin-bottom: 1.25rem;
-    letter-spacing: 0.05em;
   }
 
-  .hero-description {
-    font-size: 1rem;
+  .hero-subtitle {
+    font-size: clamp(1.02rem, 1.8vw, 1.2rem);
     color: var(--text-secondary);
+    max-width: 640px;
     line-height: 1.6;
     margin-bottom: 2rem;
-    max-width: 620px;
   }
 
-  .hero-ctas {
+  .hero-actions {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    justify-content: center;
+    gap: 0.85rem;
     flex-wrap: wrap;
   }
 
-  /* Terminal Window */
-  .hero-terminal {
-    background-color: #07090e;
+  /* Interactive Workbench */
+  .workbench {
     padding: 0;
     overflow: hidden;
   }
 
-  [data-theme='light'] .hero-terminal {
-    background-color: #0d121a;
-  }
-
-  .term-header {
+  .workbench-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.75rem 1rem;
-    background-color: #121620;
-    border-bottom: 2px solid var(--border-color);
-  }
-
-  .term-dots {
-    display: flex;
-    gap: 6px;
-  }
-
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-  }
-
-  .dot.red { background-color: #ff5f56; }
-  .dot.yellow { background-color: #ffbd2e; }
-  .dot.green { background-color: #27c93f; }
-
-  .term-title {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-
-  .term-body {
-    padding: 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    min-height: 220px;
-  }
-
-  .term-line {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.5rem;
-    line-height: 1.4;
-  }
-
-  .prompt-line {
-    color: #38bdf8;
-    font-weight: 700;
-  }
-
-  .term-prompt {
-    color: var(--accent-cyan);
-  }
-
-  .success-line {
-    color: #4ade80;
-  }
-
-  .term-prefix {
-    font-weight: 700;
-  }
-
-  .info-line {
-    color: #94a3b8;
-  }
-
-  .ready-line {
-    color: var(--accent-cyan);
-    font-weight: 700;
-  }
-
-  .term-cursor {
-    animation: blink 1s step-end infinite;
-  }
-
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
-
-  /* Stats Section */
-  .stats-section {
-    padding: 3.5rem 0;
-    border-bottom: var(--border-thick);
-    background-color: var(--bg-secondary);
-  }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .stat-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .stat-number {
-    font-family: var(--font-display);
-    font-size: 2.75rem;
-    font-weight: 800;
-    line-height: 1;
-    color: var(--accent-cyan);
-    margin-bottom: 0.5rem;
-  }
-
-  .stat-label {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 0.35rem;
-  }
-
-  .stat-desc {
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-  }
-
-  /* Invariants Section */
-  .invariants-section {
-    padding: 4.5rem 0;
-    border-bottom: var(--border-thick);
-  }
-
-  .section-title {
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-    font-weight: 800;
-    margin-bottom: 0.75rem;
-  }
-
-  .section-lead {
-    font-size: 1rem;
-    color: var(--text-secondary);
-    max-width: 680px;
-    margin-bottom: 2.5rem;
-  }
-
-  .invariants-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .invariant-card {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .invariant-num {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--accent-cyan);
-    margin-bottom: 0.75rem;
-  }
-
-  .invariant-title {
-    font-size: 1.25rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .invariant-desc {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: 0;
-  }
-
-  /* Projects Section */
-  .projects-section {
-    padding: 4.5rem 0;
-    border-bottom: var(--border-thick);
-    background-color: var(--bg-secondary);
-  }
-
-  .section-header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--glass-border);
+    background: var(--glass-bg-subtle);
     flex-wrap: wrap;
   }
 
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.75rem;
+  .window-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
   }
 
-  /* Telemetry Section */
-  .telemetry-section {
-    padding: 4.5rem 0;
+  .window-dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .window-dots span:nth-child(1) { background: rgba(251, 113, 133, 0.75); }
+  .window-dots span:nth-child(2) { background: rgba(251, 191, 36, 0.75); }
+  .window-dots span:nth-child(3) { background: rgba(52, 211, 153, 0.75); }
+
+  .workbench-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.22rem;
+    border-radius: var(--radius-pill);
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
+    overflow-x: auto;
+  }
+
+  .wb-tab {
+    padding: 0.36rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .wb-tab:hover {
+    color: var(--text-primary);
+  }
+
+  .wb-tab.is-active {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--text-primary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  [data-theme='light'] .wb-tab.is-active {
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+
+  .wb-badge {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .workbench-panels {
+    padding: 2rem;
+  }
+
+  .wb-panel {
+    display: none;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .wb-panel.is-active {
+    display: grid;
+  }
+
+  .wb-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .wb-title {
+    font-size: 1.85rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .wb-desc {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    margin-bottom: 1.4rem;
+  }
+
+  .wb-links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .wb-terminal {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .usage-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .usage-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .usage-code {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    color: #cbd5e1;
+    font-size: 0.78rem;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+
+  /* Metrics */
+  .metrics-section {
+    padding: 1rem 0 2rem;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .metric-card {
+    padding: 1.35rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .metric-value {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+  }
+
+  .metric-label {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Bento Grid */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .bento-span-2 {
+    grid-column: span 2;
+  }
+
+  /* Pillars */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .pillar-card {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .pillar-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    background: var(--accent-pill-bg);
+    border: 1px solid var(--accent-pill-border);
+  }
+
+  .pillar-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .pillar-card p {
+    font-size: 0.92rem;
+    line-height: 1.58;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding-bottom: 2.5rem;
+  }
+
+  .cta-glass {
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.14) 0%,
+      var(--glass-bg-elevated) 55%,
+      rgba(192, 132, 252, 0.14) 100%
+    );
+  }
+
+  .cta-title {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    margin-bottom: 0.45rem;
+  }
+
+  .cta-desc {
+    max-width: 500px;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 960px) {
+    .wb-panel.is-active {
+      grid-template-columns: 1fr;
+    }
+    .bento-grid,
+    .pillars-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .bento-span-2 {
+      grid-column: span 2;
+    }
+    .metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bento-grid,
+    .pillars-grid,
+    .metrics-grid {
+      grid-template-columns: 1fr;
+    }
+    .bento-span-2 {
+      grid-column: span 1;
+    }
+    .workbench-panels {
+      padding: 1.25rem;
+    }
+    .cta-glass {
+      padding: 1.75rem;
+    }
   }
 </style>

@@ -1,237 +1,172 @@
 ---
-import InstallCommand from './InstallCommand.astro';
-
-interface Props {
-  project: {
-    id: string;
-    name: string;
-    tagline: string;
-    description: string;
-    status: string;
-    category: string;
-    tags: string[];
-    repo: string;
-    homepage: string;
-    install: string;
-    usage: string;
-    features: string[];
-    featured: boolean;
-    order: number;
-    githubStats?: {
-      stars: number;
-      forks: number;
-      language: string | null;
-      lastPush: string | null;
-    };
+interface Project {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  status: string;
+  category: string;
+  tags: string[];
+  repo: string;
+  featured?: boolean;
+  githubStats?: {
+    stars?: number;
+    forks?: number;
+    language?: string | null;
+    lastPush?: string;
   };
 }
 
-const { project } = Astro.props;
+interface Props {
+  project: Project;
+  highlight?: boolean;
+}
+
+const { project, highlight = false } = Astro.props;
 const stars = project.githubStats?.stars ?? 0;
-const language = project.githubStats?.language ?? 'Shell';
+const lang = project.githubStats?.language;
+
+const statusClass =
+  project.status === 'active'
+    ? 'glass-pill-emerald'
+    : project.status === 'experimental'
+      ? 'glass-pill-amber'
+      : '';
 ---
 
-<article class="brutalist-card project-card" data-category={project.category} data-language={language}>
-  <div class="hud-corner hud-corner-tl"></div>
-  <div class="hud-corner hud-corner-tr"></div>
-  <div class="hud-corner hud-corner-bl"></div>
-  <div class="hud-corner hud-corner-br"></div>
-
-  <div class="card-top-meta">
-    <span class="badge badge-cyan">{project.category}</span>
-    <div class="top-status-group">
-      <span class={`status-tag status-${project.status}`}>
-        {project.status === 'active' && '● ACTIVE'}
-        {project.status === 'beta' && '▲ BETA'}
-        {project.status === 'archived' && '■ ARCHIVED'}
-        {project.status === 'planned' && '○ PLANNED'}
-      </span>
-      <span class="star-badge" title={`${stars} GitHub stars`}>
-        ★ {stars}
-      </span>
-    </div>
+<a
+  href={`/projects/${project.id}/`}
+  class={`experiment-card liquid-card ${highlight ? 'is-highlight' : ''}`}
+  data-category={project.category}
+  data-search={`${project.name} ${project.tagline} ${project.category} ${project.tags.join(' ')}`.toLowerCase()}
+>
+  <div class="card-top">
+    <span class="glass-pill glass-pill-accent">{project.category}</span>
+    <span class={`glass-pill ${statusClass}`}>
+      <span class="dot" aria-hidden="true"></span>
+      {project.status}
+    </span>
   </div>
 
-  <h3 class="project-title">
-    <a href={`/projects/${project.id}/`} class="title-link">{project.name}</a>
-  </h3>
-
-  <p class="project-tagline">{project.tagline}</p>
-
-  <p class="project-desc">{project.description}</p>
-
-  {project.install && (
-    <div class="install-block">
-      <InstallCommand command={project.install} />
-    </div>
-  )}
-
-  <div class="card-footer-meta">
-    <div class="lang-indicator">
-      <span class="lang-dot"></span>
-      <span class="lang-text">{language}</span>
-    </div>
-
-    <div class="card-actions">
-      <a href={`/projects/${project.id}/`} class="action-link-detail">
-        SPEC_SHEET →
-      </a>
-      <a 
-        href={`https://github.com/${project.repo}`} 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        class="action-link-gh"
-        aria-label={`${project.name} source code on GitHub`}
-      >
-        GITHUB ↗
-      </a>
-    </div>
+  <div class="card-body">
+    <h3 class="card-title">{project.name}</h3>
+    <p class="card-tagline">{project.tagline}</p>
   </div>
-</article>
+
+  <div class="card-tags">
+    {project.tags.slice(0, 3).map((tag) => (
+      <span class="tag-chip mono">{tag}</span>
+    ))}
+  </div>
+
+  <div class="card-footer">
+    <div class="card-telemetry mono">
+      {lang && <span class="telemetry-item">{lang}</span>}
+      <span class="telemetry-item">★ {stars}</span>
+    </div>
+    <span class="card-cta">
+      Inspect
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M13 5l7 7-7 7" />
+      </svg>
+    </span>
+  </div>
+</a>
 
 <style>
-  .project-card {
+  .experiment-card {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 1.15rem;
+    padding: 1.5rem;
     height: 100%;
   }
 
-  .card-top-meta {
+  .experiment-card.is-highlight {
+    background: linear-gradient(
+      145deg,
+      rgba(56, 189, 248, 0.12) 0%,
+      var(--glass-bg) 55%,
+      rgba(129, 140, 248, 0.1) 100%
+    );
+  }
+
+  .card-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    margin-bottom: 1rem;
     flex-wrap: wrap;
   }
 
-  .top-status-group {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
   }
 
-  .status-tag {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
+  .card-body {
+    flex: 1;
+  }
+
+  .card-title {
+    font-size: 1.25rem;
     font-weight: 700;
-    padding: 0.2rem 0.5rem;
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-surface-elevated);
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    margin-bottom: 0.45rem;
   }
 
-  .status-active {
-    color: var(--accent-green);
-    border-color: var(--accent-green);
+  .card-tagline {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
   }
 
-  .status-beta {
-    color: var(--accent-amber);
-    border-color: var(--accent-amber);
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
   }
 
-  .status-archived {
+  .tag-chip {
+    font-size: 0.72rem;
+    padding: 0.22rem 0.58rem;
+    border-radius: 8px;
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border);
     color: var(--text-muted);
   }
 
-  .star-badge {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--accent-cyan);
-    border: 1px solid var(--border-color);
-    padding: 0.2rem 0.5rem;
-    background-color: var(--bg-surface-elevated);
-  }
-
-  .project-title {
-    font-size: 1.35rem;
-    font-weight: 800;
-    margin-bottom: 0.4rem;
-    letter-spacing: -0.01em;
-  }
-
-  .title-link {
-    color: var(--text-primary);
-  }
-
-  .title-link:hover {
-    color: var(--accent-cyan);
-  }
-
-  .project-tagline {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    color: var(--accent-cyan);
-    margin-bottom: 0.75rem;
-    line-height: 1.4;
-  }
-
-  .project-desc {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    margin-bottom: 1.25rem;
-    flex-grow: 1;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .install-block {
-    margin-bottom: 1.25rem;
-  }
-
-  .card-footer-meta {
+  .card-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-color);
-    flex-wrap: wrap;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--glass-border);
   }
 
-  .lang-indicator {
+  .card-telemetry {
     display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .card-cta {
+    display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    transition: transform 0.2s ease;
   }
 
-  .lang-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--accent-cyan);
-  }
-
-  .card-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
-
-  .action-link-detail {
-    color: var(--accent-cyan);
-  }
-
-  .action-link-detail:hover {
-    text-decoration: underline;
-  }
-
-  .action-link-gh {
-    color: var(--text-muted);
-  }
-
-  .action-link-gh:hover {
-    color: var(--text-primary);
+  .experiment-card:hover .card-cta {
+    transform: translateX(3px);
   }
 </style>
