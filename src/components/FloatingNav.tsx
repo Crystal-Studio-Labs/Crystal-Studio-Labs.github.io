@@ -98,7 +98,7 @@ export function FloatingNav({ onOpenPalette }: FloatingNavProps) {
               <path d="M32 8V32M32 32L52 44M32 32L12 44" stroke="#C4B5FD" stroke-width="3.5" stroke-linecap="round" />
             </svg>
           </span>
-          <span>Crystal Studio</span>
+          <span>Crystal Studio Labs</span>
         </button>
 
         <div
