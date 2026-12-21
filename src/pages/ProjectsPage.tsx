@@ -16,7 +16,14 @@ const PROJECT_TIERS = [
   }
 ];
 
-const PROJECTS = [
+const PROJECTS: Array<{
+  title: string;
+  badges: string[];
+  desc: string;
+  tech: string[];
+  liveUrl?: string;
+  githubUrl?: string;
+}> = [
   {
     title: 'InkMD',
     badges: ['OPEN SOURCE', 'WEB • DESKTOP • MOBILE'],
@@ -39,6 +46,28 @@ const PROJECTS = [
     tech: ['Vanilla JS', 'HTML5', 'CSS3', 'Offline PWA', 'jsPDF', 'html2canvas'],
     liveUrl: 'https://uniroll.vercel.app',
     githubUrl: 'https://github.com/Crystal-Studio-Labs/UniRoll'
+  },
+  {
+    title: 'KrishiSetu AI',
+    badges: ['OPEN SOURCE', 'AI/ML • OFFLINE PWA'],
+    desc: 'An offline-first AI crop pathologist diagnosing 28 crop diseases on-device with quantized MobileNetV3, OPFS weight storage, and multilingual voice UX (Odia, Hindi, English).',
+    tech: ['React 18', 'Vite', 'TensorFlow.js', 'Keras 3', 'OPFS', 'Web Speech API'],
+    liveUrl: 'https://krishi-setu-ai-seven.vercel.app',
+    githubUrl: 'https://github.com/SahooShuvranshu/KrishiSetu-AI'
+  },
+  {
+    title: 'Crystal Heimdall',
+    badges: ['MONITORING', 'STATUS & ALERTS'],
+    desc: 'Real-time service uptime monitoring, synthetic HTTP/TCP/SSL probes, latency heatmaps, incident timelines, W3C Web Push alerts, and dynamic SVG status badges.',
+    tech: ['TypeScript', 'React', 'Express', 'Turso (LibSQL)', 'SSE', 'Web Push'],
+    liveUrl: 'https://crystal-heimdall.vercel.app'
+  },
+  {
+    title: 'Campus Relay',
+    badges: ['OPEN SOURCE', 'FULL-STACK • PWA'],
+    desc: 'A resilient campus operations platform with 8-role RBAC, offline IndexedDB outbox sync, HMAC QR digital gate passes, and notice/grievance dispatch.',
+    tech: ['Python 3.12', 'FastAPI', 'PostgreSQL', 'React 18', 'TypeScript', 'PWA'],
+    githubUrl: 'https://github.com/Crystal-Studio-Labs/Campus-Relay'
   }
 ];
 
@@ -119,15 +148,17 @@ export function ProjectsPage() {
                     Live App <ArrowUpRight size={14} />
                   </a>
                 )}
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass-pill"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#ffffff', textDecoration: 'none' }}
-                >
-                  GitHub <ArrowUpRight size={14} />
-                </a>
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass-pill"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#ffffff', textDecoration: 'none' }}
+                  >
+                    GitHub <ArrowUpRight size={14} />
+                  </a>
+                )}
               </div>
             </div>
 

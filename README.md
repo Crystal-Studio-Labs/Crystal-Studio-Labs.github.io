@@ -49,12 +49,12 @@
 
 ## Platform & Capabilities
 
-| **Pages & Routing** | **Design & Interactions** | **Featured Open-Source** |
+| **Pages & Routing** | **Design & Interactions** | **Featured Projects** |
 | :--- | :--- | :--- |
-| **`/` (`HomePage`)**: Hero, `StudioCarousel`, 4-step delivery workflow, & studio pillars. | **Liquid Glass UI**: `#030407` obsidian canvas, specular rims, & `LiquidBackground` glow. | **[InkMD](https://github.com/Crystal-Studio-Labs/InkMD)**: Local-first Markdown editor (Web + Flutter) with Drive sync. |
-| **`/projects` (`ProjectsPage`)**: Hybrid Private + Open-Source catalog. | **Command Palette (`⌘K` / `Ctrl+K`)**: Keyboard-navigable quick studio actions. | **[GitCraft](https://github.com/Crystal-Studio-Labs/GitCraft)**: GitHub profile & animated SVG card studio. |
-| **`/experiments` & `/about`**: Queued R&D slots & founder profile. | **Crystal Core**: 5-click unlock easter egg on the navbar logo. | **[UniRoll](https://github.com/Crystal-Studio-Labs/UniRoll)**: Offline-ready Universal Attendance Register PWA. |
-| **`/connect` (`ConnectPage`)**: Interactive Consulting & Invoice brief generator. | **SEO / AEO / GEO**: `1200×630` OG card, JSON-LD, & `HashRouter` for GitHub Pages. | **Hybrid Model**: Private commissioned systems + public community tools. |
+| **`/` (`HomePage`)**: Hero, `StudioCarousel`, 4-step delivery workflow, & studio pillars. | **Liquid Glass UI**: `#030407` obsidian canvas, specular rims, & `LiquidBackground` glow. | **[InkMD](https://github.com/Crystal-Studio-Labs/InkMD)** • **[GitCraft](https://github.com/Crystal-Studio-Labs/GitCraft)** • **[UniRoll](https://github.com/Crystal-Studio-Labs/UniRoll)** |
+| **`/projects` (`ProjectsPage`)**: Hybrid Private + Open-Source catalog. | **Command Palette (`⌘K` / `Ctrl+K`)**: Keyboard-navigable quick studio actions. | **[KrishiSetu AI](https://github.com/SahooShuvranshu/KrishiSetu-AI)** — Offline AI crop pathologist (PWA). |
+| **`/experiments` & `/about`**: Queued R&D slots & founder profile. | **Crystal Core**: 5-click unlock easter egg on the navbar logo. | **[Crystal Heimdall](https://crystal-heimdall.vercel.app)** — Uptime, probes & status alerts. |
+| **`/connect` (`ConnectPage`)**: Interactive Consulting & Invoice brief generator. | **SEO / AEO / GEO**: `1200×630` OG card, JSON-LD, & `HashRouter` for GitHub Pages. | **[Campus Relay](https://github.com/Crystal-Studio-Labs/Campus-Relay)** — Resilient campus ops platform. |
 
 ---
 
