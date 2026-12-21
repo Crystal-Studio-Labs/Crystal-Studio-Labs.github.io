@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/favicon.svg" alt="Crystal Studio Labs Logo" width="110" height="110"/>
+
 # Crystal Studio Labs
 
 ### Official Web Platform & Open-Source Catalog
@@ -38,6 +40,10 @@
 ## Overview
 
 **Crystal Studio Labs** ([crystal-studio-labs.github.io](https://crystal-studio-labs.github.io)) is the studio's official web platform, engineered with a **Black & White Apple Liquid Glass** aesthetic (`#030407` obsidian canvas, frosted `backdrop-filter: blur(34px)` glass cards, specular rim highlights, cursor-tracking radial glow, and `#60a5fa` / `#a855f7` accents).
+
+<div align="center">
+  <img src="public/og-image.png" alt="Crystal Studio Labs Banner" style="border-radius: 12px; width: 100%; margin: 16px 0;"/>
+</div>
 
 ---
 
