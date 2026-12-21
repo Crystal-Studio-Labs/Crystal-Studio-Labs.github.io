@@ -16,6 +16,32 @@ const PROJECT_TIERS = [
   }
 ];
 
+const PROJECTS = [
+  {
+    title: 'InkMD',
+    badges: ['OPEN SOURCE', 'WEB • DESKTOP • MOBILE'],
+    desc: 'A local-first Markdown editor featuring CodeMirror 6, KaTeX math, lazy Mermaid diagrams, offline-ready PWA support, and optional two-way Google Drive sync across Web and Flutter (Desktop & Mobile).',
+    tech: ['React 19', 'TypeScript', 'Vite 6', 'CodeMirror 6', 'Tailwind CSS', 'Flutter'],
+    liveUrl: 'https://ink-md.vercel.app',
+    githubUrl: 'https://github.com/Crystal-Studio-Labs/InkMD'
+  },
+  {
+    title: 'GitCraft',
+    badges: ['OPEN SOURCE', 'WEB • SVG STUDIO'],
+    desc: 'A GitHub profile and README studio for crafting animated SVG cards, live repository metrics, and custom developer showcases.',
+    tech: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'NextAuth', 'Gemini AI'],
+    githubUrl: 'https://github.com/Crystal-Studio-Labs/GitCraft'
+  },
+  {
+    title: 'UniRoll',
+    badges: ['OPEN SOURCE', 'OFFLINE PWA • WEB'],
+    desc: 'A zero-build, offline-ready Universal Attendance Register PWA with custom college branding, flexible roll ranges, history logs, and local PDF/PNG export.',
+    tech: ['Vanilla JS', 'HTML5', 'CSS3', 'Offline PWA', 'jsPDF', 'html2canvas'],
+    liveUrl: 'https://uniroll.vercel.app',
+    githubUrl: 'https://github.com/Crystal-Studio-Labs/UniRoll'
+  }
+];
+
 export function ProjectsPage() {
   return (
     <motion.div
@@ -63,62 +89,66 @@ export function ProjectsPage() {
         ))}
       </div>
 
-      <div style={{ marginBottom: '1.5rem' }}>
-        <article
-          className="liquid-glass-elevated"
-          style={{
-            padding: '1.9rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1rem'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-              <span className="glass-pill">OPEN SOURCE</span>
-              <span className="glass-pill">WEB • DESKTOP • MOBILE</span>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '1.5rem' }}>
+        {PROJECTS.map((project) => (
+          <article
+            key={project.title}
+            className="liquid-glass-elevated"
+            style={{
+              padding: '1.9rem',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '1rem'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+                {project.badges.map((badge) => (
+                  <span key={badge} className="glass-pill">{badge}</span>
+                ))}
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass-pill"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#ffffff', textDecoration: 'none' }}
+                  >
+                    Live App <ArrowUpRight size={14} />
+                  </a>
+                )}
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-pill"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#ffffff', textDecoration: 'none' }}
+                >
+                  GitHub <ArrowUpRight size={14} />
+                </a>
+              </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <a
-                href="https://ink-md.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-pill"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#ffffff', textDecoration: 'none' }}
-              >
-                Live App <ArrowUpRight size={14} />
-              </a>
-              <a
-                href="https://github.com/Crystal-Studio-Labs/InkMD"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-pill"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#ffffff', textDecoration: 'none' }}
-              >
-                GitHub <ArrowUpRight size={14} />
-              </a>
+
+            <div>
+              <h2 style={{ fontSize: '1.5rem', letterSpacing: '-0.025em', marginBottom: '0.45rem' }}>
+                {project.title}
+              </h2>
+              <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: 720 }}>
+                {project.desc}
+              </p>
             </div>
-          </div>
 
-          <div>
-            <h2 style={{ fontSize: '1.5rem', letterSpacing: '-0.025em', marginBottom: '0.45rem' }}>
-              InkMD
-            </h2>
-            <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: 720 }}>
-              A local-first Markdown editor featuring CodeMirror 6, KaTeX math, lazy Mermaid diagrams,
-              offline-ready PWA support, and optional two-way Google Drive sync across Web and Flutter
-              (Desktop &amp; Mobile).
-            </p>
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-            {['React 19', 'TypeScript', 'Vite 6', 'CodeMirror 6', 'Tailwind CSS', 'Flutter'].map((tech) => (
-              <span key={tech} className="glass-pill" style={{ fontSize: '0.75rem', opacity: 0.9 }}>
-                {tech}
-              </span>
-            ))}
-          </div>
-        </article>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              {project.tech.map((tech) => (
+                <span key={tech} className="glass-pill" style={{ fontSize: '0.75rem', opacity: 0.9 }}>
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
       </div>
 
       <div
