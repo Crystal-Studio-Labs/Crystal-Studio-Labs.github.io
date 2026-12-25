@@ -8,9 +8,9 @@
   "theme_color": "#00F0FF",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "/crystal-studio-labs-logo.png",
+      "sizes": "800x800",
+      "type": "image/png"
     },
     {
       "src": "/apple-touch-icon.png",

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/favicon.svg" alt="Crystal Studio Labs Logo" width="110" height="110"/>
+<img src="public/crystal-studio-labs-logo.png" alt="Crystal Studio Labs Logo" width="110" height="110"/>
 
 # Crystal Studio Labs
 
