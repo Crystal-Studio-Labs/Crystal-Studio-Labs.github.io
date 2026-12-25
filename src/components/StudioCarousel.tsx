@@ -46,13 +46,13 @@ export function StudioCarousel() {
   const slide = SLIDES[index];
 
   return (
-    <div className="liquid-glass-elevated" style={{ overflow: 'hidden', marginBottom: '3.25rem' }}>
+    <div className="liquid-glass-elevated responsive-section-gap" style={{ overflow: 'hidden' }}>
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '0.85rem 1.35rem',
+          padding: '1.1rem 1.85rem',
           borderBottom: '1px solid var(--glass-border)',
           background: 'rgba(255,255,255,0.02)'
         }}
@@ -83,7 +83,7 @@ export function StudioCarousel() {
         </div>
       </div>
 
-      <div style={{ padding: '2.25rem' }}>
+      <div className="responsive-card">
         <AnimatePresence mode="wait">
           <motion.div
             key={slide.tag}
@@ -93,8 +93,8 @@ export function StudioCarousel() {
             transition={{ type: 'spring', stiffness: 260, damping: 26 }}
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: '1.75rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+              gap: 'clamp(1.5rem, 4vw, 2.75rem)',
               alignItems: 'center'
             }}
           >
@@ -143,7 +143,7 @@ export function StudioCarousel() {
           </motion.div>
         </AnimatePresence>
 
-        <div style={{ display: 'flex', gap: '0.45rem', marginTop: '1.5rem', justifyContent: 'center' }}>
+        <div style={{ display: 'flex', gap: '0.55rem', marginTop: '2.25rem', justifyContent: 'center' }}>
           {SLIDES.map((s, i) => (
             <button
               key={s.tag}

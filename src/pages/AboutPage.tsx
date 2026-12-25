@@ -7,16 +7,16 @@ export function AboutPage() {
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-      style={{ paddingTop: '1rem' }}
+      style={{ paddingTop: '2.5rem' }}
     >
-      <div style={{ marginBottom: '2.25rem' }}>
-        <span className="glass-pill" style={{ marginBottom: '0.85rem' }}>
+      <div style={{ marginBottom: '3.75rem' }}>
+        <span className="glass-pill" style={{ marginBottom: '1.15rem' }}>
           ABOUT THE STUDIO &amp; FOUNDER
         </span>
-        <h1 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', letterSpacing: '-0.035em', marginBottom: '0.6rem' }}>
+        <h1 style={{ fontSize: 'clamp(2.3rem, 5vw, 3.6rem)', letterSpacing: '-0.035em', marginBottom: '0.9rem' }}>
           About Crystal Studio Labs
         </h1>
-        <p style={{ color: 'var(--text-secondary)', maxWidth: 680, lineHeight: 1.65 }}>
+        <p style={{ color: 'var(--text-secondary)', maxWidth: 680, lineHeight: 1.72, fontSize: '1.04rem' }}>
           Crystal Studio Labs is a private engineering studio and open-source community founded by an
           AI/ML student. We take on commissioned software projects while building a collaborative
           collective across AI/ML, cybersecurity, cloud, DevOps, and Linux.
@@ -25,13 +25,12 @@ export function AboutPage() {
 
       {/* Founder Profile Card */}
       <div
-        className="liquid-glass-elevated"
+        className="liquid-glass-elevated responsive-card"
         style={{
-          padding: '2rem',
-          marginBottom: '2rem',
+          marginBottom: 'clamp(2rem, 5vw, 3.5rem)',
           display: 'flex',
           alignItems: 'center',
-          gap: '1.75rem',
+          gap: 'clamp(1.25rem, 3.5vw, 2.25rem)',
           flexWrap: 'wrap'
         }}
       >
@@ -94,12 +93,11 @@ export function AboutPage() {
 
       {/* Domain Pillars */}
       <div
-        className="liquid-glass-elevated"
+        className="liquid-glass-elevated responsive-card"
         style={{
-          padding: '2rem',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '1.5rem'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+          gap: 'clamp(1.5rem, 3.5vw, 2.25rem)'
         }}
       >
         <div>

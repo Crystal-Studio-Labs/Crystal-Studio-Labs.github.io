@@ -37,14 +37,17 @@ export function HomePage() {
       <section
         style={{
           textAlign: 'center',
-          maxWidth: 840,
-          margin: '1.5rem auto 3.5rem',
+          maxWidth: 900,
+          minHeight: 'clamp(52vh, 66vh, 720px)',
+          margin: '0 auto clamp(3rem, 7vw, 5.5rem)',
+          padding: 'clamp(2rem, 5vw, 4rem) 0',
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center'
+          alignItems: 'center',
+          justifyContent: 'center'
         }}
       >
-        <div className="glass-pill" style={{ marginBottom: '1.4rem', padding: '0.4rem 1rem' }}>
+        <div className="glass-pill" style={{ marginBottom: '1.85rem', padding: '0.48rem 1.15rem' }}>
           <span
             style={{
               width: 7,
@@ -59,11 +62,11 @@ export function HomePage() {
 
         <h1
           style={{
-            fontSize: 'clamp(2.4rem, 6vw, 4.35rem)',
+            fontSize: 'clamp(2.6rem, 6.4vw, 4.75rem)',
             fontWeight: 800,
             letterSpacing: '-0.04em',
             lineHeight: 1.06,
-            marginBottom: '1.25rem'
+            marginBottom: '1.65rem'
           }}
         >
           AI/ML, Custom Engineering &amp;{' '}
@@ -72,11 +75,11 @@ export function HomePage() {
 
         <p
           style={{
-            fontSize: 'clamp(1.02rem, 1.8vw, 1.16rem)',
+            fontSize: 'clamp(1.05rem, 1.9vw, 1.22rem)',
             color: 'var(--text-secondary)',
-            maxWidth: 660,
-            lineHeight: 1.65,
-            marginBottom: '2.1rem'
+            maxWidth: 680,
+            lineHeight: 1.72,
+            marginBottom: '2.75rem'
           }}
         >
           Crystal Studio Labs is a student-founded AI/ML studio and growing developer collective—delivering
@@ -100,15 +103,15 @@ export function HomePage() {
       <StudioCarousel />
 
       {/* How We Handle Client Projects */}
-      <section style={{ marginBottom: '3.25rem' }}>
-        <div style={{ marginBottom: '1.5rem' }}>
-          <span className="glass-pill" style={{ marginBottom: '0.65rem' }}>
+      <section className="responsive-section-gap">
+        <div style={{ marginBottom: 'clamp(1.75rem, 4vw, 2.75rem)' }}>
+          <span className="glass-pill" style={{ marginBottom: '0.95rem' }}>
             CLIENT DELIVERY &amp; INVOICING
           </span>
-          <h2 style={{ fontSize: 'clamp(1.65rem, 3vw, 2.25rem)', letterSpacing: '-0.03em' }}>
+          <h2 style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.65rem)', letterSpacing: '-0.03em' }}>
             How We Handle Projects
           </h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: 620, marginTop: '0.4rem' }}>
+          <p style={{ color: 'var(--text-secondary)', maxWidth: 640, marginTop: '0.75rem', lineHeight: 1.7, fontSize: '1.02rem' }}>
             Structured, transparent execution from initial brief to production handoff and formal invoicing.
           </p>
         </div>
@@ -116,15 +119,15 @@ export function HomePage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '1rem'
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+            gap: 'clamp(1rem, 2.5vw, 1.5rem)'
           }}
         >
           {DELIVERY_PROCESS.map((item) => (
             <article
               key={item.step}
-              className="liquid-card"
-              style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}
+              className="liquid-card responsive-card"
+              style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', minHeight: 200 }}
             >
               <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--accent-blue)' }}>
                 STEP {item.step}
@@ -142,8 +145,9 @@ export function HomePage() {
       <section
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-          gap: '1.25rem'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+          gap: 'clamp(1.25rem, 2.5vw, 1.75rem)',
+          marginBottom: '2rem'
         }}
       >
         {[
@@ -165,8 +169,8 @@ export function HomePage() {
         ].map((item) => (
           <article
             key={item.title}
-            className="liquid-card"
-            style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
+            className="liquid-card responsive-card"
+            style={{ display: 'flex', flexDirection: 'column', gap: '1.05rem', minHeight: 220 }}
           >
             <div
               style={{

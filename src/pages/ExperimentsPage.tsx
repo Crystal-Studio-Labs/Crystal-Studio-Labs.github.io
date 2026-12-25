@@ -33,16 +33,16 @@ export function ExperimentsPage() {
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-      style={{ paddingTop: '1rem' }}
+      style={{ paddingTop: '2.5rem' }}
     >
-      <div style={{ marginBottom: '2.25rem' }}>
-        <span className="glass-pill glass-pill-purple" style={{ marginBottom: '0.85rem' }}>
+      <div style={{ marginBottom: '3.75rem' }}>
+        <span className="glass-pill glass-pill-purple" style={{ marginBottom: '1.15rem' }}>
           EXPERIMENTS LAB · QUEUED
         </span>
-        <h1 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', letterSpacing: '-0.035em', marginBottom: '0.6rem' }}>
+        <h1 style={{ fontSize: 'clamp(2.3rem, 5vw, 3.6rem)', letterSpacing: '-0.035em', marginBottom: '0.9rem' }}>
           Experiments Lab
         </h1>
-        <p style={{ color: 'var(--text-secondary)', maxWidth: 640, lineHeight: 1.6 }}>
+        <p style={{ color: 'var(--text-secondary)', maxWidth: 660, lineHeight: 1.72, fontSize: '1.04rem' }}>
           Open-source experiments across Cybersecurity, AI/ML, Web &amp; DevOps, Cloud, and Linux
           utilities will be listed here as they are published.
         </p>
@@ -51,24 +51,23 @@ export function ExperimentsPage() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-          gap: '1.25rem'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+          gap: 'clamp(1.25rem, 2.5vw, 1.75rem)'
         }}
       >
         {EXPERIMENT_SLOTS.map((item, idx) => (
           <motion.div
             key={item.slot}
-            className="liquid-card"
+            className="liquid-card responsive-card"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.06 }}
             whileHover={{ y: -4 }}
             style={{
-              padding: '1.75rem',
               display: 'flex',
               flexDirection: 'column',
-              gap: '0.9rem',
-              minHeight: 210,
+              gap: '1.2rem',
+              minHeight: 240,
               justifyContent: 'space-between'
             }}
           >

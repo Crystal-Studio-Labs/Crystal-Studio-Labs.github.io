@@ -1,201 +1,301 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, FolderGit2, Lock, Unlock } from 'lucide-react';
+
+type Maturity = 'Released' | 'Active Dev' | 'Lab R&D';
+type Category = 'Web & Apps' | 'AI / ML' | 'Monitoring';
+type FilterOption = 'All' | Maturity | Category;
+
+interface ProjectItem {
+  title: string;
+  maturity: Maturity;
+  category: Category;
+  platform: string;
+  desc: string;
+  tech: string[];
+  liveUrl?: string;
+  githubUrl?: string;
+}
 
 const PROJECT_TIERS = [
   {
     icon: <Lock size={18} color="#ffffff" />,
     badge: 'PRIVATE REPOSITORIES',
     title: 'Commissioned & Internal Systems',
-    desc: 'Client-commissioned AI/ML pipelines, web platforms, and proprietary studio infrastructure maintained in private repositories.'
+    desc: 'Commissioned AI/ML pipelines, web platforms, and proprietary studio infrastructure maintained in private repositories.'
   },
   {
     icon: <Unlock size={18} color="#ffffff" />,
     badge: 'OPEN SOURCE',
     title: 'Public Community Releases',
-    desc: 'Selected developer tools, Linux utilities, and security experiments published openly for community use and contributions.'
+    desc: 'Developer tools, cross-platform apps, and applied experiments published openly for community use and contributions.'
   }
 ];
 
-const PROJECTS: Array<{
-  title: string;
-  badges: string[];
-  desc: string;
-  tech: string[];
-  liveUrl?: string;
-  githubUrl?: string;
-}> = [
+const PROJECTS: ProjectItem[] = [
   {
     title: 'InkMD',
-    badges: ['OPEN SOURCE', 'WEB • DESKTOP • MOBILE'],
-    desc: 'A local-first Markdown editor featuring CodeMirror 6, KaTeX math, lazy Mermaid diagrams, offline-ready PWA support, and optional two-way Google Drive sync across Web and Flutter (Desktop & Mobile).',
+    maturity: 'Active Dev',
+    category: 'Web & Apps',
+    platform: 'WEB • DESKTOP • MOBILE',
+    desc: 'A local-first Markdown editor featuring CodeMirror 6, KaTeX math, lazy Mermaid diagrams, offline-ready PWA support, and optional two-way Google Drive sync across Web and Flutter.',
     tech: ['React 19', 'TypeScript', 'Vite 6', 'CodeMirror 6', 'Tailwind CSS', 'Flutter'],
     liveUrl: 'https://ink-md.vercel.app',
     githubUrl: 'https://github.com/Crystal-Studio-Labs/InkMD'
   },
   {
-    title: 'GitCraft',
-    badges: ['OPEN SOURCE', 'WEB • SVG STUDIO'],
-    desc: 'A GitHub profile and README studio for crafting animated SVG cards, live repository metrics, and custom developer showcases.',
-    tech: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'NextAuth', 'Gemini AI'],
-    githubUrl: 'https://github.com/Crystal-Studio-Labs/GitCraft'
-  },
-  {
     title: 'UniRoll',
-    badges: ['OPEN SOURCE', 'OFFLINE PWA • WEB'],
+    maturity: 'Released',
+    category: 'Web & Apps',
+    platform: 'OFFLINE PWA • WEB',
     desc: 'A zero-build, offline-ready Universal Attendance Register PWA with custom college branding, flexible roll ranges, history logs, and local PDF/PNG export.',
     tech: ['Vanilla JS', 'HTML5', 'CSS3', 'Offline PWA', 'jsPDF', 'html2canvas'],
     liveUrl: 'https://uniroll.vercel.app',
     githubUrl: 'https://github.com/Crystal-Studio-Labs/UniRoll'
   },
   {
+    title: 'Crystal Heimdall',
+    maturity: 'Active Dev',
+    category: 'Monitoring',
+    platform: 'STATUS & ALERTS',
+    desc: 'Real-time service uptime monitoring, synthetic HTTP/TCP/SSL probes, latency heatmaps, incident timelines, W3C Web Push alerts, and dynamic SVG status badges.',
+    tech: ['TypeScript', 'React', 'Express', 'Turso (LibSQL)', 'SSE', 'Web Push'],
+    liveUrl: 'https://crystal-heimdall.vercel.app'
+  },
+  {
     title: 'KrishiSetu AI',
-    badges: ['OPEN SOURCE', 'AI/ML • OFFLINE PWA'],
+    maturity: 'Lab R&D',
+    category: 'AI / ML',
+    platform: 'AI/ML • OFFLINE PWA',
     desc: 'An offline-first AI crop pathologist diagnosing 28 crop diseases on-device with quantized MobileNetV3, OPFS weight storage, and multilingual voice UX (Odia, Hindi, English).',
     tech: ['React 18', 'Vite', 'TensorFlow.js', 'Keras 3', 'OPFS', 'Web Speech API'],
     liveUrl: 'https://krishi-setu-ai-seven.vercel.app',
     githubUrl: 'https://github.com/SahooShuvranshu/KrishiSetu-AI'
   },
   {
-    title: 'Crystal Heimdall',
-    badges: ['MONITORING', 'STATUS & ALERTS'],
-    desc: 'Real-time service uptime monitoring, synthetic HTTP/TCP/SSL probes, latency heatmaps, incident timelines, W3C Web Push alerts, and dynamic SVG status badges.',
-    tech: ['TypeScript', 'React', 'Express', 'Turso (LibSQL)', 'SSE', 'Web Push'],
-    liveUrl: 'https://crystal-heimdall.vercel.app'
-  },
-  {
     title: 'Campus Relay',
-    badges: ['OPEN SOURCE', 'FULL-STACK • PWA'],
+    maturity: 'Lab R&D',
+    category: 'AI / ML',
+    platform: 'FULL-STACK • PWA',
     desc: 'A resilient campus operations platform with 8-role RBAC, offline IndexedDB outbox sync, HMAC QR digital gate passes, and notice/grievance dispatch.',
     tech: ['Python 3.12', 'FastAPI', 'PostgreSQL', 'React 18', 'TypeScript', 'PWA'],
     githubUrl: 'https://github.com/Crystal-Studio-Labs/Campus-Relay'
+  },
+  {
+    title: 'GitCraft',
+    maturity: 'Lab R&D',
+    category: 'Web & Apps',
+    platform: 'WEB • SVG STUDIO',
+    desc: 'A GitHub profile and README studio for crafting animated SVG cards, live repository metrics, and custom developer showcases.',
+    tech: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'NextAuth', 'Gemini AI'],
+    githubUrl: 'https://github.com/Crystal-Studio-Labs/GitCraft'
   }
 ];
 
+const FILTERS: FilterOption[] = [
+  'All',
+  'Released',
+  'Active Dev',
+  'Lab R&D',
+  'Web & Apps',
+  'AI / ML',
+  'Monitoring'
+];
+
+function getMaturityClass(maturity: Maturity) {
+  if (maturity === 'Released') return 'glass-pill glass-pill-released';
+  if (maturity === 'Active Dev') return 'glass-pill glass-pill-active';
+  return 'glass-pill glass-pill-purple';
+}
+
 export function ProjectsPage() {
+  const [activeFilter, setActiveFilter] = useState<FilterOption>('All');
+
+  const filteredProjects = PROJECTS.filter((project) => {
+    if (activeFilter === 'All') return true;
+    return project.maturity === activeFilter || project.category === activeFilter;
+  });
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-      style={{ paddingTop: '1rem' }}
+      style={{ paddingTop: 'clamp(1rem, 3vw, 2.5rem)' }}
     >
-      <div style={{ marginBottom: '2.25rem' }}>
-        <span className="glass-pill" style={{ marginBottom: '0.85rem' }}>
+      <div style={{ marginBottom: 'clamp(2.25rem, 5vw, 3.75rem)' }}>
+        <span className="glass-pill" style={{ marginBottom: '1.15rem' }}>
           PORTFOLIO &amp; REPOSITORIES
         </span>
-        <h1 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', letterSpacing: '-0.035em', marginBottom: '0.6rem' }}>
+        <h1 style={{ fontSize: 'clamp(2.15rem, 5vw, 3.6rem)', letterSpacing: '-0.035em', marginBottom: '0.9rem' }}>
           Projects
         </h1>
-        <p style={{ color: 'var(--text-secondary)', maxWidth: 650, lineHeight: 1.65 }}>
-          Crystal Studio Labs operates a hybrid model—combining private client &amp; internal
-          repositories with open-source releases. New project listings will appear here soon.
+        <p style={{ color: 'var(--text-secondary)', maxWidth: 680, lineHeight: 1.72, fontSize: 'clamp(0.96rem, 1.8vw, 1.04rem)' }}>
+          Crystal Studio Labs operates a hybrid model—combining private commissioned &amp; internal
+          repositories with open-source releases. Every listing reflects its real maturity status.
         </p>
       </div>
 
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '1.25rem',
-          marginBottom: '1.5rem'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+          gap: 'clamp(1.25rem, 2.5vw, 1.75rem)',
+          marginBottom: 'clamp(2.5rem, 5vw, 4rem)'
         }}
       >
         {PROJECT_TIERS.map((tier) => (
           <article
             key={tier.badge}
-            className="liquid-card"
-            style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}
+            className="liquid-card responsive-card"
+            style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem', minHeight: 200 }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
               <span className="glass-pill">{tier.badge}</span>
               {tier.icon}
             </div>
             <h2 style={{ fontSize: '1.25rem', letterSpacing: '-0.02em' }}>{tier.title}</h2>
-            <p style={{ fontSize: '0.93rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '0.93rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
               {tier.desc}
             </p>
           </article>
         ))}
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '1.5rem' }}>
-        {PROJECTS.map((project) => (
-          <article
+      {/* Filter Bar */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '1rem',
+          marginBottom: '1.75rem'
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+          {FILTERS.map((filter) => {
+            const isSelected = activeFilter === filter;
+            return (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setActiveFilter(filter)}
+                className="glass-pill"
+                style={{
+                  cursor: 'pointer',
+                  background: isSelected ? '#ffffff' : 'rgba(255,255,255,0.06)',
+                  color: isSelected ? '#030407' : 'rgba(255,255,255,0.84)',
+                  borderColor: isSelected ? '#ffffff' : 'rgba(255,255,255,0.16)',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                {filter}
+              </button>
+            );
+          })}
+        </div>
+
+        <span className="mono" style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+          SHOWING {filteredProjects.length} OF {PROJECTS.length}
+        </span>
+      </div>
+
+      {/* Responsive Project Cards Grid */}
+      <div className="projects-grid">
+        {filteredProjects.map((project, idx) => (
+          <motion.article
             key={project.title}
-            className="liquid-glass-elevated"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28, delay: idx * 0.03 }}
+            className="liquid-glass-elevated responsive-card"
             style={{
-              padding: '1.9rem',
               display: 'flex',
               flexDirection: 'column',
-              gap: '1rem'
+              justifyContent: 'space-between',
+              gap: '1.35rem',
+              height: '100%'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                {project.badges.map((badge) => (
-                  <span key={badge} className="glass-pill">{badge}</span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.6rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <span className={getMaturityClass(project.maturity)}>
+                    {project.maturity.toUpperCase()}
+                  </span>
+                  <span className="glass-pill">{project.platform}</span>
+                </div>
+              </div>
+
+              <div>
+                <h2 style={{ fontSize: 'clamp(1.3rem, 2.4vw, 1.55rem)', letterSpacing: '-0.025em', marginBottom: '0.55rem' }}>
+                  {project.title}
+                </h2>
+                <p style={{ fontSize: '0.94rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
+                  {project.desc}
+                </p>
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                {project.tech.map((tech) => (
+                  <span key={tech} className="glass-pill" style={{ fontSize: '0.72rem', opacity: 0.9 }}>
+                    {tech}
+                  </span>
                 ))}
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="glass-pill"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#ffffff', textDecoration: 'none' }}
-                  >
-                    Live App <ArrowUpRight size={14} />
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="glass-pill"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#ffffff', textDecoration: 'none' }}
-                  >
-                    GitHub <ArrowUpRight size={14} />
-                  </a>
-                )}
-              </div>
             </div>
 
-            <div>
-              <h2 style={{ fontSize: '1.5rem', letterSpacing: '-0.025em', marginBottom: '0.45rem' }}>
-                {project.title}
-              </h2>
-              <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: 720 }}>
-                {project.desc}
-              </p>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.65rem',
+                flexWrap: 'wrap',
+                paddingTop: '1rem',
+                borderTop: '1px solid var(--glass-border)'
+              }}
+            >
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-btn glass-btn-primary"
+                  style={{ padding: '0.52rem 1.05rem', fontSize: '0.82rem' }}
+                >
+                  Live App <ArrowUpRight size={14} />
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-btn"
+                  style={{ padding: '0.52rem 1.05rem', fontSize: '0.82rem' }}
+                >
+                  GitHub <ArrowUpRight size={14} />
+                </a>
+              )}
             </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-              {project.tech.map((tech) => (
-                <span key={tech} className="glass-pill" style={{ fontSize: '0.75rem', opacity: 0.9 }}>
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </article>
+          </motion.article>
         ))}
       </div>
 
       <div
-        className="liquid-card"
+        className="liquid-card responsive-card"
         style={{
-          padding: '1.75rem',
           textAlign: 'center',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: '0.6rem'
+          gap: '0.85rem'
         }}
       >
         <FolderGit2 size={22} color="#a855f7" />
-        <h3 style={{ fontSize: '1.1rem' }}>More Releases Incoming</h3>
-        <p style={{ color: 'var(--text-secondary)', maxWidth: 520, fontSize: '0.9rem' }}>
+        <h3 style={{ fontSize: '1.15rem' }}>More Releases Incoming</h3>
+        <p style={{ color: 'var(--text-secondary)', maxWidth: 520, fontSize: '0.92rem', lineHeight: 1.65 }}>
           Additional AI/ML, cybersecurity, cloud, and Linux utilities are being curated for this catalog.
         </p>
       </div>

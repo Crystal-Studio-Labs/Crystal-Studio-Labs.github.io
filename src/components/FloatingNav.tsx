@@ -49,19 +49,8 @@ export function FloatingNav({ onOpenPalette }: FloatingNavProps) {
       }}
     >
       <nav
-        className="liquid-glass-elevated"
+        className="liquid-glass-elevated nav-shell"
         aria-label="Primary Navigation"
-        style={{
-          pointerEvents: 'auto',
-          width: '100%',
-          maxWidth: 920,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '0.75rem',
-          padding: '0.45rem 0.65rem 0.45rem 0.9rem',
-          borderRadius: '9999px'
-        }}
       >
         <button
           type="button"
@@ -94,25 +83,14 @@ export function FloatingNav({ onOpenPalette }: FloatingNavProps) {
             }}
           >
             <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <path d="M32 8L52 20V44L32 56L12 44V20L32 8Z" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
-              <path d="M32 8V32M32 32L52 44M32 32L12 44" stroke="#C4B5FD" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M32 8L52 20V44L32 56L12 44V20L32 8Z" stroke="#FFFFFF" strokeWidth="4" strokeLinejoin="round" />
+              <path d="M32 8V32M32 32L52 44M32 32L12 44" stroke="#C4B5FD" strokeWidth="3.5" strokeLinecap="round" />
             </svg>
           </span>
           <span>Crystal Studio Labs</span>
         </button>
 
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.2rem',
-            padding: '0.2rem',
-            borderRadius: '9999px',
-            background: 'rgba(255, 255, 255, 0.04)',
-            border: '1px solid rgba(255, 255, 255, 0.12)',
-            overflowX: 'auto'
-          }}
-        >
+        <div className="nav-links">
           {ITEMS.map((item) => {
             const isActive = location.pathname === item.path;
             return (
@@ -149,7 +127,7 @@ export function FloatingNav({ onOpenPalette }: FloatingNavProps) {
           })}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+        <div className="nav-actions">
           <button
             type="button"
             onClick={onOpenPalette}
@@ -158,7 +136,7 @@ export function FloatingNav({ onOpenPalette }: FloatingNavProps) {
             style={{ cursor: 'pointer', padding: '0.36rem 0.65rem' }}
           >
             <Command size={13} />
-            <span>K</span>
+            <span className="nav-cmd-label">K</span>
           </button>
           <a
             href="https://github.com/Crystal-Studio-Labs"

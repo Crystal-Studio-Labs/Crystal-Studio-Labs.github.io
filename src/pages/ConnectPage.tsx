@@ -17,17 +17,16 @@ export function ConnectPage() {
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-      style={{ paddingTop: '1rem' }}
+      style={{ paddingTop: '2.5rem', paddingBottom: '2rem' }}
     >
       <div
-        className="liquid-glass-elevated"
+        className="liquid-glass-elevated responsive-card"
         style={{
-          padding: '2.5rem 2.25rem',
-          maxWidth: 820,
+          maxWidth: 880,
           margin: '1rem auto',
           display: 'flex',
           flexDirection: 'column',
-          gap: '1.5rem'
+          gap: 'clamp(1.5rem, 3vw, 2.1rem)'
         }}
       >
         <div>
@@ -44,12 +43,11 @@ export function ConnectPage() {
         </div>
 
         <div
-          className="liquid-glass"
+          className="liquid-glass responsive-card"
           style={{
-            padding: '1.5rem',
             display: 'flex',
             flexDirection: 'column',
-            gap: '1.25rem',
+            gap: '1.5rem',
             background: 'rgba(255, 255, 255, 0.03)'
           }}
         >

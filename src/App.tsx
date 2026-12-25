@@ -14,13 +14,28 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
-    const onPointerMove = (e: PointerEvent) => {
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    let rafId = 0;
+    let pendingEvent: PointerEvent | null = null;
+
+    const updateCardGlow = () => {
+      rafId = 0;
+      const e = pendingEvent;
+      pendingEvent = null;
+      if (!e) return;
       const target = e.target as HTMLElement | null;
       const card = target?.closest('.liquid-card') as HTMLElement | null;
       if (!card) return;
       const rect = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
       card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      pendingEvent = e;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateCardGlow);
+      }
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -30,10 +45,15 @@ export default function App() {
       }
     };
 
-    document.addEventListener('pointermove', onPointerMove, { passive: true });
+    if (!isTouch) {
+      document.addEventListener('pointermove', onPointerMove, { passive: true });
+    }
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.removeEventListener('pointermove', onPointerMove);
+      if (!isTouch) {
+        document.removeEventListener('pointermove', onPointerMove);
+      }
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('keydown', onKeyDown);
     };
   }, []);
@@ -44,15 +64,7 @@ export default function App() {
       <FloatingNav onOpenPalette={() => setPaletteOpen(true)} />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
 
-      <main
-        style={{
-          position: 'relative',
-          zIndex: 1,
-          minHeight: '100vh',
-          paddingTop: '6.8rem',
-          paddingBottom: '4rem'
-        }}
-      >
+      <main className="main-shell">
         <div className="container">
           <Routes>
             <Route path="/" element={<HomePage />} />
