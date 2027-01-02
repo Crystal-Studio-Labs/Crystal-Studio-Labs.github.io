@@ -17,13 +17,13 @@ const ROUTE_LABELS: Record<string, string> = {
 };
 
 const BLADE_COUNT = 5;
-const STAGGER_MS = 55;
-const BLADE_IN_MS = 200;
-const SWAP_AT_MS = (BLADE_COUNT - 1) * STAGGER_MS + BLADE_IN_MS + 16; // 436ms (all blades closed one-by-one)
-const HOLD_MS = 100;
-const LEAVE_AT_MS = SWAP_AT_MS + HOLD_MS; // 536ms
-const BLADE_OUT_MS = 200;
-const IDLE_AT_MS = LEAVE_AT_MS + (BLADE_COUNT - 1) * STAGGER_MS + BLADE_OUT_MS + 24; // 980ms (all blades gone)
+const STAGGER_MS = 75;
+const BLADE_IN_MS = 320;
+const SWAP_AT_MS = (BLADE_COUNT - 1) * STAGGER_MS + BLADE_IN_MS + 20; // 640ms
+const HOLD_MS = 420;
+const LEAVE_AT_MS = SWAP_AT_MS + HOLD_MS; // 1060ms
+const BLADE_OUT_MS = 320;
+const IDLE_AT_MS = LEAVE_AT_MS + (BLADE_COUNT - 1) * STAGGER_MS + BLADE_OUT_MS + 20; // 1700ms
 
 type Phase = 'idle' | 'entering' | 'hold' | 'leaving';
 

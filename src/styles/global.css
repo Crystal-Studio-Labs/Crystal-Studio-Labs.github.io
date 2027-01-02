@@ -716,6 +716,35 @@ kbd,
   }
 }
 
+/* Reusable Sub-Page Hero Stage with Background Image */
+.page-hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(280px, 38vh, 400px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #000000;
+}
+
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center right;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(3.25rem, 6vw, 4.75rem);
+}
+
 /* 5-Blade Vertical Obsidian Glass Shutter Page Transition */
 @keyframes shutterDropIn {
   from {
@@ -799,7 +828,7 @@ kbd,
 .shutter-entering .shutter-blade {
   transform-origin: top center;
   transform: scaleY(0);
-  animation: shutterDropIn 0.2s var(--ease-apple) forwards;
+  animation: shutterDropIn 0.32s var(--ease-apple) forwards;
 }
 
 .shutter-entering .shutter-blade::after {
@@ -814,7 +843,7 @@ kbd,
 .shutter-leaving .shutter-blade {
   transform-origin: bottom center;
   transform: scaleY(1);
-  animation: shutterLiftOut 0.2s var(--ease-apple) forwards;
+  animation: shutterLiftOut 0.32s var(--ease-apple) forwards;
 }
 
 .shutter-leaving .shutter-blade::after {
@@ -833,12 +862,12 @@ kbd,
 }
 
 .shutter-hold .shutter-stamp {
-  animation: shutterStampFade 0.09s var(--ease-apple) forwards;
+  animation: shutterStampFade 0.2s var(--ease-apple) forwards;
 }
 
 .shutter-leaving .shutter-stamp {
   opacity: 0;
-  transition: opacity 0.08s ease;
+  transition: opacity 0.16s ease;
 }
 
 .shutter-eyebrow {
