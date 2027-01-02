@@ -82,6 +82,7 @@ export const STUDIO = {
 export const NAV_ROUTES: NavRoute[] = [
   { path: '/', label: 'Studio' },
   { path: '/projects', label: 'Projects' },
+  { path: '/open-source', label: 'Open Source' },
   { path: '/engineering', label: 'Engineering' },
   { path: '/lab', label: 'Lab' },
   { path: '/about', label: 'About' },

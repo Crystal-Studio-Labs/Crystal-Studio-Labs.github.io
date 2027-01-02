@@ -17,7 +17,7 @@ function isRouteActive(pathname: string, target: string): boolean {
   return pathname === target || pathname.startsWith(`${target}/`);
 }
 
-function useIsMobile(query = '(max-width: 820px)'): boolean {
+function useIsMobile(query = '(max-width: 960px)'): boolean {
   const [matches, setMatches] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia(query).matches : false
   );
@@ -54,7 +54,7 @@ function CrystalFallbackMark({ size = 16 }: { size?: number }) {
 
 export function Navbar({ onOpenPalette }: NavbarProps) {
   const location = useLocation();
-  const isMobile = useIsMobile('(max-width: 820px)');
+  const isMobile = useIsMobile('(max-width: 960px)');
   const [imgError, setImgError] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [coreUnlocked, setCoreUnlocked] = useState(false);
@@ -217,10 +217,10 @@ export function Navbar({ onOpenPalette }: NavbarProps) {
                     aria-current={active ? 'page' : undefined}
                     style={{
                       position: 'relative',
-                      padding: '0.42rem 0.85rem',
+                      padding: '0.4rem 0.72rem',
                       borderRadius: 'var(--radius-pill)',
                       color: active ? 'var(--text-primary)' : 'var(--text-muted)',
-                      fontSize: '0.86rem',
+                      fontSize: '0.84rem',
                       fontWeight: 500,
                       whiteSpace: 'nowrap',
                       minHeight: 36,
