@@ -7,6 +7,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { CopyCommand } from '../components/CopyCommand';
+import { PageHeroBanner } from '../components/PageHeroBanner';
 import { PageMeta } from '../components/PageMeta';
 import { Reveal } from '../components/Reveal';
 import { ROUTE_META, STUDIO } from '../data/studio';
@@ -28,20 +29,16 @@ export function SecurityPage() {
         canonicalPath="/security"
       />
 
-      <section className="section" aria-labelledby="security-heading">
+      <PageHeroBanner
+        id="security-heading"
+        eyebrow="SECURITY · PRIVACY · LICENSING"
+        title="Security & Trust"
+        description="Clear vulnerability reporting, minimal data collection, and explicit licensing across Crystal Studio Labs software and commissioned work."
+        image="/hero-1.jpg"
+      />
+
+      <section className="section-tight" aria-label="Security policies">
         <div className="container" style={{ maxWidth: 920 }}>
-          <div className="section-header" style={{ maxWidth: 720 }}>
-            <p className="eyebrow" style={{ marginBottom: '0.8rem' }}>
-              SECURITY · PRIVACY · LICENSING
-            </p>
-            <h1 id="security-heading" className="display-h1" style={{ marginBottom: '1rem' }}>
-              Security &amp; Trust
-            </h1>
-            <p className="lead-text">
-              Clear vulnerability reporting, minimal data collection, and explicit licensing across
-              Crystal Studio Labs software and commissioned work.
-            </p>
-          </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             {/* Responsible Vulnerability Disclosure */}

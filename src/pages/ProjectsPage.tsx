@@ -1,6 +1,7 @@
 import { m } from 'framer-motion';
 import { Lock, RotateCcw, Search, Unlock } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { PageHeroBanner } from '../components/PageHeroBanner';
 import { PageMeta } from '../components/PageMeta';
 import { ProjectCard } from '../components/ProjectCard';
 import { ProjectLedgerRow } from '../components/ProjectLedgerRow';
@@ -108,20 +109,16 @@ export function ProjectsPage() {
         canonicalPath="/projects"
       />
 
-      <section className="section" aria-labelledby="projects-heading">
+      <PageHeroBanner
+        id="projects-heading"
+        eyebrow="CATALOG & REPOSITORIES"
+        title="Projects"
+        description="Flagship releases, open-source packages, and active R&D prototypes. Every listing reflects its verified maturity status and license."
+        image="/hero-2.jpg"
+      />
+
+      <section className="section-tight" aria-label="Projects catalog">
         <div className="container">
-          <div className="section-header" style={{ maxWidth: 720 }}>
-            <p className="eyebrow" style={{ marginBottom: '0.8rem' }}>
-              CATALOG &amp; REPOSITORIES
-            </p>
-            <h1 id="projects-heading" className="display-h1" style={{ marginBottom: '1rem' }}>
-              Projects
-            </h1>
-            <p className="lead-text">
-              Flagship releases, open-source packages, and active R&amp;D prototypes. Every listing
-              reflects its verified maturity status and license.
-            </p>
-          </div>
 
           {/* Search & Filter Bar */}
           <div

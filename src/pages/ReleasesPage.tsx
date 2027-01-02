@@ -1,6 +1,7 @@
 import { m } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { PageHeroBanner } from '../components/PageHeroBanner';
 import { PageMeta } from '../components/PageMeta';
 import { Reveal } from '../components/Reveal';
 import { CATALOG_PROJECTS, FLAGSHIP_PROJECTS } from '../data/projects';
@@ -22,20 +23,16 @@ export function ReleasesPage() {
     >
       <PageMeta title={meta.title} description={meta.description} canonicalPath="/releases" />
 
-      <section className="section" aria-labelledby="releases-heading">
+      <PageHeroBanner
+        id="releases-heading"
+        eyebrow="VERSIONED RELEASES · ZERO SYNTHETIC CHANGELOGS"
+        title="Releases"
+        description="Tagged releases currently published across Crystal Studio Labs products and packages. Full commit histories and release binaries live on each project's official page."
+        image="/hero-2.jpg"
+      />
+
+      <section className="section-tight" aria-label="Tagged releases">
         <div className="container" style={{ maxWidth: 960 }}>
-          <div className="section-header" style={{ maxWidth: 720 }}>
-            <p className="eyebrow" style={{ marginBottom: '0.8rem' }}>
-              VERSIONED RELEASES · ZERO SYNTHETIC CHANGELOGS
-            </p>
-            <h1 id="releases-heading" className="display-h1" style={{ marginBottom: '1rem' }}>
-              Releases
-            </h1>
-            <p className="lead-text">
-              Tagged releases currently published across Crystal Studio Labs products and packages.
-              Full commit histories and release binaries live on each project&rsquo;s official page.
-            </p>
-          </div>
 
           <div className="hairline-list">
             {versioned.map((project, idx) => (

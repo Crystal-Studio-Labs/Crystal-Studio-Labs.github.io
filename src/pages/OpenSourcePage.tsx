@@ -2,6 +2,7 @@ import { m } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, FileCode2, GitPullRequest, ShieldCheck, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CopyCommand } from '../components/CopyCommand';
+import { PageHeroBanner } from '../components/PageHeroBanner';
 import { PageMeta } from '../components/PageMeta';
 import { ProjectLedgerRow } from '../components/ProjectLedgerRow';
 import { Reveal } from '../components/Reveal';
@@ -46,21 +47,16 @@ export function OpenSourcePage() {
     >
       <PageMeta title={meta.title} description={meta.description} canonicalPath="/open-source" />
 
-      <section className="section" aria-labelledby="oss-heading">
+      <PageHeroBanner
+        id="oss-heading"
+        eyebrow="PUBLIC COMMONS · PACKAGES · CONTRIBUTIONS"
+        title="Open Source"
+        description="Standalone tools, npm packages, GitHub Actions, and R&D builds published openly on GitHub under explicit licenses. Pull requests, bug reports, and focused improvements are welcome."
+        image="/hero-3.jpg"
+      />
+
+      <section className="section-tight" aria-label="Open source catalog">
         <div className="container">
-          <div className="section-header" style={{ maxWidth: 740 }}>
-            <p className="eyebrow" style={{ marginBottom: '0.8rem' }}>
-              PUBLIC COMMONS · PACKAGES · CONTRIBUTIONS
-            </p>
-            <h1 id="oss-heading" className="display-h1" style={{ marginBottom: '1rem' }}>
-              Open Source
-            </h1>
-            <p className="lead-text">
-              Standalone tools, npm packages, GitHub Actions, and R&amp;D builds published openly on
-              GitHub under explicit licenses. Pull requests, bug reports, and focused improvements
-              are welcome.
-            </p>
-          </div>
 
           {/* Quick Install Snippets (real packages only) */}
           {installable.length > 0 && (

@@ -2,6 +2,7 @@ import { m } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CopyCommand } from '../components/CopyCommand';
+import { PageHeroBanner } from '../components/PageHeroBanner';
 import { PageMeta } from '../components/PageMeta';
 import { Reveal } from '../components/Reveal';
 import { ROUTE_META, STUDIO } from '../data/studio';
@@ -19,20 +20,16 @@ export function PrivacyPage() {
     >
       <PageMeta title={meta.title} description={meta.description} canonicalPath="/privacy" />
 
-      <section className="section" aria-labelledby="privacy-heading">
+      <PageHeroBanner
+        id="privacy-heading"
+        eyebrow="LEGAL & DATA POSTURE"
+        title="Privacy Policy"
+        description="How this website and Crystal Studio Labs handle visitor data, contact briefs, and product-specific privacy policies."
+        image="/hero-3.jpg"
+      />
+
+      <section className="section-tight" aria-label="Privacy policy details">
         <div className="container" style={{ maxWidth: 860 }}>
-          <div className="section-header" style={{ maxWidth: 700 }}>
-            <p className="eyebrow" style={{ marginBottom: '0.8rem' }}>
-              LEGAL &amp; DATA POSTURE
-            </p>
-            <h1 id="privacy-heading" className="display-h1" style={{ marginBottom: '1rem' }}>
-              Privacy Policy
-            </h1>
-            <p className="lead-text">
-              How this website and Crystal Studio Labs handle visitor data, contact briefs, and
-              product-specific privacy policies.
-            </p>
-          </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <Reveal>

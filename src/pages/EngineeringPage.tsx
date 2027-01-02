@@ -9,6 +9,7 @@ import {
   Users
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { PageHeroBanner } from '../components/PageHeroBanner';
 import { PageMeta } from '../components/PageMeta';
 import { Reveal } from '../components/Reveal';
 import { getProjectBySlug } from '../data/projects';
@@ -52,21 +53,17 @@ export function EngineeringPage() {
         canonicalPath="/engineering"
       />
 
-      {/* Intro */}
-      <section className="section" aria-labelledby="engineering-heading">
+      <PageHeroBanner
+        id="engineering-heading"
+        eyebrow="DISCIPLINES · DELIVERY · GOVERNANCE"
+        title="Engineering"
+        description="We take software from discovery through production deployment with clean architecture, explicit licensing, and predictable milestone invoicing."
+        image="/hero-1.jpg"
+      />
+
+      {/* Content */}
+      <section className="section-tight" aria-label="Engineering disciplines and process">
         <div className="container">
-          <div className="section-header" style={{ maxWidth: 740 }}>
-            <p className="eyebrow" style={{ marginBottom: '0.8rem' }}>
-              DISCIPLINES · DELIVERY · GOVERNANCE
-            </p>
-            <h1 id="engineering-heading" className="display-h1" style={{ marginBottom: '1rem' }}>
-              Engineering
-            </h1>
-            <p className="lead-text">
-              We take software from discovery through production deployment with clean
-              architecture, explicit licensing, and predictable milestone invoicing.
-            </p>
-          </div>
 
           {/* Core Disciplines */}
           <div className="section-tight">

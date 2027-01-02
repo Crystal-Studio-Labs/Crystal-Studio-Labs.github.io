@@ -1,6 +1,7 @@
 import { m } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { PageHeroBanner } from '../components/PageHeroBanner';
 import { PageMeta } from '../components/PageMeta';
 import { ProjectLedgerRow } from '../components/ProjectLedgerRow';
 import { Reveal } from '../components/Reveal';
@@ -37,20 +38,16 @@ export function ExperimentsPage() {
         canonicalPath="/lab"
       />
 
-      <section className="section" aria-labelledby="lab-heading">
+      <PageHeroBanner
+        id="lab-heading"
+        eyebrow="RESEARCH & PROTOTYPES"
+        title="Experiments Lab"
+        description="Active prototypes exploring offline AI inference, defensive security tooling, and resilient operations systems. Only real, inspectable builds are listed here."
+        image="/hero-3.jpg"
+      />
+
+      <section className="section-tight" aria-label="Lab tracks and prototypes">
         <div className="container">
-          <div className="section-header" style={{ maxWidth: 720 }}>
-            <p className="eyebrow" style={{ marginBottom: '0.8rem' }}>
-              RESEARCH &amp; PROTOTYPES
-            </p>
-            <h1 id="lab-heading" className="display-h1" style={{ marginBottom: '1rem' }}>
-              Experiments Lab
-            </h1>
-            <p className="lead-text">
-              Active prototypes exploring offline AI inference, defensive security tooling, and
-              resilient operations systems. Only real, inspectable builds are listed here.
-            </p>
-          </div>
 
           {/* Active Research Tracks */}
           <section className="section-tight" aria-labelledby="tracks-heading">

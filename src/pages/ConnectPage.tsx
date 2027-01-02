@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CopyCommand } from '../components/CopyCommand';
+import { PageHeroBanner } from '../components/PageHeroBanner';
 import { PageMeta } from '../components/PageMeta';
 import { Reveal } from '../components/Reveal';
 import { ROUTE_META, SERVICE_SCOPES, STUDIO, TIMELINES } from '../data/studio';
@@ -142,20 +143,16 @@ export function ConnectPage() {
     >
       <PageMeta title={meta.title} description={meta.description} canonicalPath="/connect" />
 
-      <section className="section" aria-labelledby="connect-heading">
+      <PageHeroBanner
+        id="connect-heading"
+        eyebrow="CONTACT · SOCIALS · COMMISSIONED ENGINEERING"
+        title="Contact & Channels."
+        description="Reach Crystal Studio Labs through our official channels below, or build a structured project brief and milestone invoice request directly."
+        image="/hero-2.jpg"
+      />
+
+      <section className="section-tight" aria-label="Contact channels and brief builder">
         <div className="container" style={{ maxWidth: 960 }}>
-          <div className="section-header" style={{ maxWidth: 720 }}>
-            <p className="eyebrow" style={{ marginBottom: '0.8rem' }}>
-              CONTACT · SOCIALS · COMMISSIONED ENGINEERING
-            </p>
-            <h1 id="connect-heading" className="display-h1" style={{ marginBottom: '1rem' }}>
-              Contact &amp; Channels.
-            </h1>
-            <p className="lead-text">
-              Reach Crystal Studio Labs through our official channels below, or build a structured
-              project brief and milestone invoice request directly.
-            </p>
-          </div>
 
           {/* Official Organization Socials */}
           <section className="section-tight" aria-labelledby="org-socials-heading">

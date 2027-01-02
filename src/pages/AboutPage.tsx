@@ -10,6 +10,7 @@ import {
   Users
 } from 'lucide-react';
 import { useState } from 'react';
+import { PageHeroBanner } from '../components/PageHeroBanner';
 import { PageMeta } from '../components/PageMeta';
 import { Reveal } from '../components/Reveal';
 import { PRINCIPLES, ROUTE_META, STUDIO, type Principle } from '../data/studio';
@@ -73,22 +74,16 @@ export function AboutPage() {
         canonicalPath="/about"
       />
 
-      <section className="section" aria-labelledby="about-heading">
+      <PageHeroBanner
+        id="about-heading"
+        eyebrow="ABOUT THE STUDIO"
+        title="Small by choice. Engineered with discipline."
+        description={`Crystal Studio Labs is a hybrid engineering studio (${STUDIO.teamSize}) based in ${STUDIO.location}. We pair focused commissioned engineering in private repositories with practical open-source software shipped publicly under clear licenses.`}
+        image="/hero-1.jpg"
+      />
+
+      <section className="section-tight" aria-label="Studio principles and founder">
         <div className="container">
-          {/* Studio Manifesto */}
-          <div className="section-header" style={{ maxWidth: 740 }}>
-            <p className="eyebrow" style={{ marginBottom: '0.8rem' }}>
-              ABOUT THE STUDIO
-            </p>
-            <h1 id="about-heading" className="display-h1" style={{ marginBottom: '1.1rem' }}>
-              Small by choice. Engineered with discipline.
-            </h1>
-            <p className="lead-text">
-              Crystal Studio Labs is a hybrid engineering studio ({STUDIO.teamSize}) based in{' '}
-              {STUDIO.location}. We pair focused commissioned engineering in private repositories
-              with practical open-source software shipped publicly under clear licenses.
-            </p>
-          </div>
 
           {/* 4 Engineering Principles */}
           <section className="section-tight" aria-labelledby="principles-heading">

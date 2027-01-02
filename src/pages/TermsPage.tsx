@@ -1,5 +1,6 @@
 import { m } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { PageHeroBanner } from '../components/PageHeroBanner';
 import { PageMeta } from '../components/PageMeta';
 import { Reveal } from '../components/Reveal';
 import { ROUTE_META } from '../data/studio';
@@ -17,20 +18,16 @@ export function TermsPage() {
     >
       <PageMeta title={meta.title} description={meta.description} canonicalPath="/terms" />
 
-      <section className="section" aria-labelledby="terms-heading">
+      <PageHeroBanner
+        id="terms-heading"
+        eyebrow="TERMS & LICENSING"
+        title="Terms & Licensing"
+        description="Clear software license terms, commissioned engineering boundaries, and general portal terms for Crystal Studio Labs."
+        image="/hero-2.jpg"
+      />
+
+      <section className="section-tight" aria-label="Terms and licensing details">
         <div className="container" style={{ maxWidth: 860 }}>
-          <div className="section-header" style={{ maxWidth: 700 }}>
-            <p className="eyebrow" style={{ marginBottom: '0.8rem' }}>
-              TERMS &amp; LICENSING
-            </p>
-            <h1 id="terms-heading" className="display-h1" style={{ marginBottom: '1rem' }}>
-              Terms &amp; Licensing
-            </h1>
-            <p className="lead-text">
-              Clear software license terms, commissioned engineering boundaries, and general portal
-              terms for Crystal Studio Labs.
-            </p>
-          </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <Reveal>
