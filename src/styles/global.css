@@ -767,19 +767,21 @@ kbd,
 .shutter-blade {
   flex: 1;
   height: 100%;
+  margin-right: -1px;
   background: linear-gradient(180deg, #0b0c10 0%, #050507 52%, #000000 100%);
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   will-change: transform;
 }
 
 .shutter-blade:last-child {
+  margin-right: 0;
   border-right: 0;
 }
 
 .shutter-entering .shutter-blade {
   transform-origin: top center;
   transform: scaleY(0);
-  animation: shutterDropIn 0.24s var(--ease-apple) forwards;
+  animation: shutterDropIn 0.18s var(--ease-apple) forwards;
 }
 
 .shutter-hold .shutter-blade {
@@ -789,7 +791,7 @@ kbd,
 .shutter-leaving .shutter-blade {
   transform-origin: bottom center;
   transform: scaleY(1);
-  animation: shutterLiftOut 0.26s var(--ease-apple) forwards;
+  animation: shutterLiftOut 0.18s var(--ease-apple) forwards;
 }
 
 .shutter-stamp {
@@ -803,12 +805,12 @@ kbd,
 }
 
 .shutter-hold .shutter-stamp {
-  animation: shutterStampFade 0.16s var(--ease-apple) forwards;
+  animation: shutterStampFade 0.09s var(--ease-apple) forwards;
 }
 
 .shutter-leaving .shutter-stamp {
   opacity: 0;
-  transition: opacity 0.12s ease;
+  transition: opacity 0.08s ease;
 }
 
 .shutter-eyebrow {

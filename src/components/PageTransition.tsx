@@ -17,6 +17,13 @@ const ROUTE_LABELS: Record<string, string> = {
 };
 
 const BLADE_COUNT = 5;
+const STAGGER_MS = 22;
+const BLADE_IN_MS = 180;
+const SWAP_AT_MS = (BLADE_COUNT - 1) * STAGGER_MS + BLADE_IN_MS + 12; // 280ms (all blades fully closed)
+const HOLD_MS = 90;
+const LEAVE_AT_MS = SWAP_AT_MS + HOLD_MS; // 370ms
+const BLADE_OUT_MS = 180;
+const IDLE_AT_MS = LEAVE_AT_MS + (BLADE_COUNT - 1) * STAGGER_MS + BLADE_OUT_MS + 22; // 660ms (all blades fully gone)
 
 type Phase = 'idle' | 'entering' | 'hold' | 'leaving';
 
@@ -31,9 +38,9 @@ function getRouteLabel(pathname: string): string {
 }
 
 /**
- * Sleek 5-blade obsidian glass shutter transition (compositor-only scaleY).
- * Distinct from OSCC's pixel-tile wipe: fast vertical smoked-glass curtains
- * with hairline silver seams and a calm editorial route stamp (~780ms total).
+ * Fast, gap-free 5-blade obsidian glass shutter transition (~660ms total).
+ * Uses a ref for displayed pathname so swapping the route under cover never
+ * re-runs the effect or cancels pending leave/idle timers.
  */
 export function PageTransition({ children }: PageTransitionProps) {
   const location = useLocation();
@@ -41,6 +48,7 @@ export function PageTransition({ children }: PageTransitionProps) {
   const [phase, setPhase] = useState<Phase>('idle');
   const [label, setLabel] = useState<string>(() => getRouteLabel(location.pathname));
 
+  const displayedPathRef = useRef<string>(location.pathname);
   const timersRef = useRef<number[]>([]);
   const isFirstRef = useRef(true);
 
@@ -50,49 +58,54 @@ export function PageTransition({ children }: PageTransitionProps) {
   };
 
   useEffect(() => {
+    return clearTimers;
+  }, []);
+
+  useEffect(() => {
     if (isFirstRef.current) {
       isFirstRef.current = false;
+      displayedPathRef.current = location.pathname;
       return;
     }
 
-    if (location.pathname === displayedLocation.pathname) return;
+    if (location.pathname === displayedPathRef.current) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
+      clearTimers();
+      displayedPathRef.current = location.pathname;
       setDisplayedLocation(location);
+      setPhase('idle');
       window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
 
     clearTimers();
-    setLabel(getRouteLabel(location.pathname));
+    const nextLocation = location;
+    setLabel(getRouteLabel(nextLocation.pathname));
     setPhase('entering');
 
-    // Swap route under full blade cover (~280ms)
     timersRef.current.push(
       window.setTimeout(() => {
-        setDisplayedLocation(location);
+        displayedPathRef.current = nextLocation.pathname;
+        setDisplayedLocation(nextLocation);
         window.scrollTo({ top: 0, behavior: 'auto' });
         setPhase('hold');
-      }, 280)
+      }, SWAP_AT_MS)
     );
 
-    // Retract blades smoothly upward
     timersRef.current.push(
       window.setTimeout(() => {
         setPhase('leaving');
-      }, 430)
+      }, LEAVE_AT_MS)
     );
 
-    // Unmount overlay cleanly
     timersRef.current.push(
       window.setTimeout(() => {
         setPhase('idle');
-      }, 780)
+      }, IDLE_AT_MS)
     );
-
-    return clearTimers;
-  }, [location, displayedLocation.pathname]);
+  }, [location]);
 
   const active = phase !== 'idle';
 
@@ -109,7 +122,7 @@ export function PageTransition({ children }: PageTransitionProps) {
               <span
                 key={i}
                 className="shutter-blade"
-                style={{ animationDelay: `${i * 34}ms` }}
+                style={{ animationDelay: `${i * STAGGER_MS}ms` }}
               />
             ))}
           </div>
