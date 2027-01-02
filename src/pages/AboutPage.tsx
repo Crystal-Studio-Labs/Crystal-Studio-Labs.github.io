@@ -1,134 +1,310 @@
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Cloud, Cpu, Github, Linkedin, Shield, Terminal } from 'lucide-react';
+import { m } from 'framer-motion';
+import {
+  ArrowUpRight,
+  Github,
+  Layers,
+  Linkedin,
+  Mail,
+  Shield,
+  Terminal,
+  Users
+} from 'lucide-react';
+import { useState } from 'react';
+import { PageMeta } from '../components/PageMeta';
+import { Reveal } from '../components/Reveal';
+import { PRINCIPLES, ROUTE_META, STUDIO, type Principle } from '../data/studio';
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+function getPrincipleIcon(icon: Principle['icon']) {
+  switch (icon) {
+    case 'terminal':
+      return Terminal;
+    case 'layers':
+      return Layers;
+    case 'shield':
+      return Shield;
+    case 'users':
+      return Users;
+  }
+}
+
+const ORG_PRESENCE = [
+  {
+    label: 'GitHub Organization',
+    value: 'github.com/Crystal-Studio-Labs',
+    href: STUDIO.links.github
+  },
+  {
+    label: 'LinkedIn Company Page',
+    value: 'Crystal Studio Labs',
+    href: STUDIO.links.linkedin
+  },
+  {
+    label: 'Discord Community',
+    value: 'discord.gg/EdbUJHNv9J',
+    href: STUDIO.links.discord
+  },
+  {
+    label: 'Itch.io Releases',
+    value: 'crystalstudiolabs.itch.io',
+    href: STUDIO.links.itch
+  },
+  {
+    label: 'Direct Email',
+    value: STUDIO.email,
+    href: `mailto:${STUDIO.email}`
+  }
+];
 
 export function AboutPage() {
+  const [avatarError, setAvatarError] = useState(false);
+  const meta = ROUTE_META['/about'];
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
+    <m.div
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-      style={{ paddingTop: '2.5rem' }}
+      transition={{ duration: 0.35, ease: EASE }}
     >
-      <div style={{ marginBottom: '3.75rem' }}>
-        <span className="glass-pill" style={{ marginBottom: '1.15rem' }}>
-          ABOUT THE STUDIO &amp; FOUNDER
-        </span>
-        <h1 style={{ fontSize: 'clamp(2.3rem, 5vw, 3.6rem)', letterSpacing: '-0.035em', marginBottom: '0.9rem' }}>
-          About Crystal Studio Labs
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', maxWidth: 680, lineHeight: 1.72, fontSize: '1.04rem' }}>
-          Crystal Studio Labs is a private engineering studio and open-source community founded by an
-          AI/ML student. We take on commissioned software projects while building a collaborative
-          collective across AI/ML, cybersecurity, cloud, DevOps, and Linux.
-        </p>
-      </div>
+      <PageMeta
+        title={meta.title}
+        description={meta.description}
+        canonicalPath="/about"
+      />
 
-      {/* Founder Profile Card */}
-      <div
-        className="liquid-glass-elevated responsive-card"
-        style={{
-          marginBottom: 'clamp(2rem, 5vw, 3.5rem)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 'clamp(1.25rem, 3.5vw, 2.25rem)',
-          flexWrap: 'wrap'
-        }}
-      >
-        <img
-          src="https://github.com/SahooShuvranshu.png"
-          alt="Shuvransu Sekhar Sahoo"
-          width={88}
-          height={88}
-          style={{
-            borderRadius: '50%',
-            border: '2px solid rgba(255,255,255,0.28)',
-            objectFit: 'cover'
-          }}
-        />
-        <div style={{ flex: 1, minWidth: 240 }}>
-          <span className="glass-pill glass-pill-purple" style={{ marginBottom: '0.55rem' }}>
-            FOUNDER · AI/ML STUDENT &amp; SYSTEMS BUILDER
-          </span>
-          <h2 style={{ fontSize: '1.5rem', marginBottom: '0.35rem' }}>Shuvransu Sekhar Sahoo</h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1rem' }}>
-            Founder of Crystal Studio Labs—delivering commissioned AI/ML engineering and
-            maintaining open-source tools across security, cloud, DevOps, and Linux.
-          </p>
-          <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
-            <a
-              href="https://github.com/SahooShuvranshu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-btn"
-              style={{ padding: '0.55rem 1rem', fontSize: '0.84rem' }}
-            >
-              <Github size={15} />
-              GitHub Profile
-              <ArrowUpRight size={14} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/shuvransu-sekhar-sahoo/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-btn"
-              style={{ padding: '0.55rem 1rem', fontSize: '0.84rem' }}
-            >
-              <Linkedin size={15} />
-              LinkedIn
-              <ArrowUpRight size={14} />
-            </a>
-            <a
-              href="https://sahooshuvranshu.is-a.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-btn"
-              style={{ padding: '0.55rem 1rem', fontSize: '0.84rem' }}
-            >
-              Portfolio
-              <ArrowUpRight size={14} />
-            </a>
+      <section className="section" aria-labelledby="about-heading">
+        <div className="container">
+          {/* Studio Manifesto */}
+          <div className="section-header" style={{ maxWidth: 740 }}>
+            <p className="eyebrow" style={{ marginBottom: '0.8rem' }}>
+              ABOUT THE STUDIO
+            </p>
+            <h1 id="about-heading" className="display-h1" style={{ marginBottom: '1.1rem' }}>
+              Small by choice. Engineered with discipline.
+            </h1>
+            <p className="lead-text">
+              Crystal Studio Labs is a hybrid engineering studio ({STUDIO.teamSize}) based in{' '}
+              {STUDIO.location}. We pair focused commissioned engineering in private repositories
+              with practical open-source software shipped publicly under clear licenses.
+            </p>
           </div>
-        </div>
-      </div>
 
-      {/* Domain Pillars */}
-      <div
-        className="liquid-glass-elevated responsive-card"
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
-          gap: 'clamp(1.5rem, 3.5vw, 2.25rem)'
-        }}
-      >
-        <div>
-          <Cpu size={20} color="#ffffff" style={{ marginBottom: '0.65rem' }} />
-          <h3 style={{ fontSize: '1.1rem', marginBottom: '0.4rem' }}>AI / ML Engineering</h3>
-          <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-            Building practical AI/ML systems and delivering reliable software for commissioned engagements.
-          </p>
+          {/* 4 Engineering Principles */}
+          <section className="section-tight" aria-labelledby="principles-heading">
+            <h2 id="principles-heading" className="section-h2" style={{ marginBottom: '1.5rem' }}>
+              Engineering Principles
+            </h2>
+
+            <div className="two-col">
+              {PRINCIPLES.map((principle, idx) => {
+                const Icon = getPrincipleIcon(principle.icon);
+                return (
+                  <Reveal key={principle.title} delay={idx * 0.04}>
+                    <article
+                      className="card"
+                      style={{
+                        height: '100%',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '0.85rem'
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: 40,
+                          height: 40,
+                          borderRadius: '10px',
+                          background: 'var(--bg-raised)',
+                          border: '1px solid var(--border-subtle)',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: 'var(--text-primary)'
+                        }}
+                      >
+                        <Icon size={18} aria-hidden="true" />
+                      </div>
+                      <h3 style={{ fontSize: '1.18rem', color: 'var(--text-primary)' }}>
+                        {principle.title}
+                      </h3>
+                      <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.65 }}>
+                        {principle.description}
+                      </p>
+                    </article>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Founder Card (Founder ONLY per privacy policy) */}
+          <section className="section-tight" aria-labelledby="founder-heading">
+            <h2 id="founder-heading" className="section-h2" style={{ marginBottom: '1.5rem' }}>
+              Founder
+            </h2>
+
+            <Reveal>
+              <article
+                className="surface-panel"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 'clamp(1.25rem, 3vw, 2rem)',
+                  flexWrap: 'wrap'
+                }}
+              >
+                {!avatarError ? (
+                  <img
+                    src={STUDIO.founder.avatar}
+                    alt={STUDIO.founder.name}
+                    width={88}
+                    height={88}
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setAvatarError(true)}
+                    style={{
+                      borderRadius: '50%',
+                      border: '1px solid var(--border-hover)',
+                      objectFit: 'cover',
+                      flexShrink: 0,
+                      background: 'var(--bg-raised)'
+                    }}
+                  />
+                ) : (
+                  <div
+                    role="img"
+                    aria-label={STUDIO.founder.name}
+                    style={{
+                      width: 88,
+                      height: 88,
+                      borderRadius: '50%',
+                      border: '1px solid var(--border-hover)',
+                      background: 'var(--bg-raised)',
+                      color: 'var(--text-primary)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '1.5rem',
+                      fontWeight: 600,
+                      flexShrink: 0
+                    }}
+                  >
+                    SS
+                  </div>
+                )}
+
+                <div style={{ flex: 1, minWidth: 240 }}>
+                  <p className="eyebrow" style={{ marginBottom: '0.45rem' }}>
+                    {STUDIO.founder.role}
+                  </p>
+                  <h3 style={{ fontSize: '1.55rem', marginBottom: '0.45rem' }}>
+                    {STUDIO.founder.name}
+                  </h3>
+                  <p
+                    style={{
+                      color: 'var(--text-secondary)',
+                      fontSize: '0.96rem',
+                      lineHeight: 1.65,
+                      maxWidth: 620,
+                      marginBottom: '1.25rem'
+                    }}
+                  >
+                    Founder of Crystal Studio Labs — leading commissioned AI/ML and systems
+                    engineering while maintaining open-source developer tools across security,
+                    cloud, and Linux.
+                  </p>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+                    <a
+                      href={STUDIO.founder.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary"
+                    >
+                      <Github size={15} aria-hidden="true" />
+                      GitHub
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                    <a
+                      href={STUDIO.founder.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary"
+                    >
+                      <Linkedin size={15} aria-hidden="true" />
+                      LinkedIn
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                    <a
+                      href={STUDIO.founder.portfolio}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary"
+                    >
+                      Portfolio
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          </section>
+
+          {/* Organization Presence Row */}
+          <section className="section-tight" aria-labelledby="presence-heading">
+            <h2 id="presence-heading" className="section-h2" style={{ marginBottom: '1.5rem' }}>
+              Organization Presence
+            </h2>
+
+            <Reveal>
+              <div className="hairline-list">
+                {ORG_PRESENCE.map((item) => {
+                  const isMail = item.href.startsWith('mailto:');
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target={isMail ? undefined : '_blank'}
+                      rel={isMail ? undefined : 'noopener noreferrer'}
+                      className="index-row"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '1rem',
+                        flexWrap: 'wrap',
+                        textDecoration: 'none'
+                      }}
+                    >
+                      <span style={{ fontWeight: 500, color: 'var(--text-primary)' }}>
+                        {item.label}
+                      </span>
+                      <span
+                        className="mono"
+                        style={{
+                          fontSize: '0.84rem',
+                          color: 'var(--text-muted)',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.45rem'
+                        }}
+                      >
+                        {item.value}
+                        {isMail ? (
+                          <Mail size={14} aria-hidden="true" />
+                        ) : (
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        )}
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
+            </Reveal>
+          </section>
         </div>
-        <div>
-          <Shield size={20} color="#ffffff" style={{ marginBottom: '0.65rem' }} />
-          <h3 style={{ fontSize: '1.1rem', marginBottom: '0.4rem' }}>Cybersecurity &amp; Cloud</h3>
-          <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-            Experimenting with security tooling, web DevOps pipelines, and cloud-native setups.
-          </p>
-        </div>
-        <div>
-          <Cloud size={20} color="#ffffff" style={{ marginBottom: '0.65rem' }} />
-          <h3 style={{ fontSize: '1.1rem', marginBottom: '0.4rem' }}>Linux Utilities</h3>
-          <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-            Shipping small, fast Linux utilities that people can use and contribute to on GitHub.
-          </p>
-        </div>
-        <div>
-          <Terminal size={20} color="#ffffff" style={{ marginBottom: '0.65rem' }} />
-          <h3 style={{ fontSize: '1.1rem', marginBottom: '0.4rem' }}>1–5 Employees</h3>
-          <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-            A focused, agile studio team collaborating on commissioned software and open-source builds.
-          </p>
-        </div>
-      </div>
-    </motion.div>
+      </section>
+    </m.div>
   );
 }

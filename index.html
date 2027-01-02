@@ -5,24 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary SEO -->
-    <title>Crystal Studio Labs</title>
-    <meta
-      name="title"
-      content="Crystal Studio Labs — AI/ML Engineering, Consulting &amp; Experiments Lab"
-    />
+    <title>Crystal Studio Labs — AI/ML Engineering, Commissioned Builds &amp; Open-Source Lab</title>
     <meta
       name="description"
-      content="Crystal Studio Labs is a private 1–5 person AI/ML &amp; software engineering studio delivering commissioned builds and open-source experiments across cybersecurity, cloud, DevOps, and Linux."
+      content="Crystal Studio Labs is a 1–5 employee engineering studio delivering commissioned builds and open-source software across AI/ML, web &amp; cross-platform apps, cybersecurity, cloud, and Linux."
     />
     <meta
       name="keywords"
-      content="Crystal Studio Labs, AI ML engineering, commissioned software, cybersecurity, cloud DevOps, Linux utilities, open source experiments, Shuvransu Sekhar Sahoo"
+      content="Crystal Studio Labs, AI ML engineering, commissioned engineering, consulting, cybersecurity, cloud DevOps, Linux utilities, open source developer tools, Shuvransu Sekhar Sahoo"
     />
     <meta name="author" content="Shuvransu Sekhar Sahoo — Crystal Studio Labs" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://crystal-studio-labs.github.io/" />
-    <meta name="theme-color" content="#030407" />
+    <meta name="theme-color" content="#050507" />
     <meta name="color-scheme" content="dark" />
+
+    <!-- Non-blocking Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" href="/crystal-studio-labs-logo.png?v=4" />
@@ -36,30 +40,52 @@
     <meta property="og:url" content="https://crystal-studio-labs.github.io/" />
     <meta
       property="og:title"
-      content="Crystal Studio Labs — AI/ML Engineering, Consulting &amp; Experiments Lab"
+      content="Crystal Studio Labs — AI/ML Engineering, Commissioned Builds &amp; Open-Source Lab"
     />
     <meta
       property="og:description"
-      content="Private 1–5 person AI/ML &amp; software engineering studio delivering commissioned builds and open-source experiments across cybersecurity, cloud, DevOps, and Linux."
+      content="Crystal Studio Labs is a 1–5 employee engineering studio delivering commissioned builds and open-source software across AI/ML, web &amp; cross-platform apps, cybersecurity, cloud, and Linux."
     />
-    <meta property="og:image" content="https://crystal-studio-labs.github.io/og-image.png" />
+    <meta property="og:image" content="https://crystal-studio-labs.github.io/og-image.jpg?v=2" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Crystal Studio Labs — Developer Studio &amp; Experiments Lab" />
+    <meta property="og:image:alt" content="Crystal Studio Labs — AI/ML Engineering &amp; Open-Source Developer Tools" />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://crystal-studio-labs.github.io/" />
     <meta
       name="twitter:title"
-      content="Crystal Studio Labs — AI/ML Engineering, Consulting &amp; Experiments Lab"
+      content="Crystal Studio Labs — AI/ML Engineering, Commissioned Builds &amp; Open-Source Lab"
     />
     <meta
       name="twitter:description"
-      content="Private 1–5 person AI/ML &amp; software engineering studio delivering commissioned builds and open-source experiments across cybersecurity, cloud, DevOps, and Linux."
+      content="Crystal Studio Labs is a 1–5 employee engineering studio delivering commissioned builds and open-source software across AI/ML, web &amp; cross-platform apps, cybersecurity, cloud, and Linux."
     />
-    <meta name="twitter:image" content="https://crystal-studio-labs.github.io/og-image.png" />
-    <meta name="twitter:image:alt" content="Crystal Studio Labs — Developer Studio &amp; Experiments Lab" />
+    <meta name="twitter:image" content="https://crystal-studio-labs.github.io/og-image.jpg?v=2" />
+    <meta name="twitter:image:alt" content="Crystal Studio Labs — AI/ML Engineering &amp; Open-Source Developer Tools" />
+
+    <!-- GitHub Pages SPA path decoder + legacy hash-route redirect -->
+    <script>
+      (function (l) {
+        if (l.search && l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        } else if (l.hash && l.hash.indexOf('#/') === 0) {
+          var target = l.hash.slice(1);
+          if (target.indexOf('/') === 0 && target.indexOf('//') !== 0) {
+            window.history.replaceState(null, null, target);
+          }
+        }
+      })(window.location);
+    </script>
 
     <!-- AEO / GEO Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -70,9 +96,38 @@
             "@type": "Organization",
             "@id": "https://crystal-studio-labs.github.io/#organization",
             "name": "Crystal Studio Labs",
+            "alternateName": "CSL",
             "url": "https://crystal-studio-labs.github.io/",
+            "logo": "https://crystal-studio-labs.github.io/crystal-studio-labs-logo.png",
+            "image": "https://crystal-studio-labs.github.io/og-image.jpg?v=2",
             "email": "connect.crystalstudio@gmail.com",
-            "description": "Private 1–5 person AI/ML & software engineering studio delivering commissioned builds and open-source experiments across cybersecurity, cloud, DevOps, and Linux.",
+            "description": "Crystal Studio Labs is a 1–5 employee engineering studio delivering commissioned builds and open-source software across AI/ML, web & cross-platform apps, cybersecurity, cloud, and Linux.",
+            "numberOfEmployees": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 5
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bhubaneswar",
+              "addressRegion": "Odisha",
+              "addressCountry": "IN"
+            },
+            "knowsAbout": [
+              "AI/ML Engineering",
+              "Data Systems",
+              "Web and Cross-Platform Applications",
+              "Cybersecurity",
+              "Cloud and DevOps",
+              "Linux Tooling",
+              "Open-Source Developer Tools"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "sales and technical inquiries",
+              "email": "connect.crystalstudio@gmail.com",
+              "url": "https://crystal-studio-labs.github.io/connect"
+            },
             "founder": {
               "@type": "Person",
               "name": "Shuvransu Sekhar Sahoo",
@@ -83,7 +138,10 @@
               ]
             },
             "sameAs": [
-              "https://github.com/Crystal-Studio-Labs"
+              "https://github.com/Crystal-Studio-Labs",
+              "https://www.linkedin.com/company/crystal-studio-labs/",
+              "https://discord.gg/EdbUJHNv9J",
+              "https://crystalstudiolabs.itch.io/inkmd"
             ]
           },
           {
@@ -91,25 +149,52 @@
             "@id": "https://crystal-studio-labs.github.io/#website",
             "url": "https://crystal-studio-labs.github.io/",
             "name": "Crystal Studio Labs",
-            "publisher": { "@id": "https://crystal-studio-labs.github.io/#organization" }
+            "description": "Commissioned engineering studio and open-source developer lab.",
+            "publisher": {
+              "@id": "https://crystal-studio-labs.github.io/#organization"
+            }
           },
           {
             "@type": "FAQPage",
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "What does Crystal Studio Labs do?",
+                "name": "What does Crystal Studio Labs build?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Crystal Studio Labs is a private 1–5 person engineering studio founded by an AI/ML student, delivering commissioned AI/ML and software builds while publishing open-source experiments in cybersecurity, cloud, DevOps, and Linux utilities."
+                  "text": "Crystal Studio Labs is a 1–5 employee hybrid engineering studio delivering commissioned software builds while maintaining open-source developer tools, web and cross-platform apps, AI/ML prototypes, and Linux utilities."
                 }
               },
               {
                 "@type": "Question",
-                "name": "How can organizations commission a project or request an invoice?",
+                "name": "How do organizations commission engineering or consulting work?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Organizations can select a service scope and target timeline on the Connect page to generate a direct project brief and formal invoice request via connect.crystalstudio@gmail.com."
+                  "text": "Select a service scope and target timeline on the Connect page to prepare a project brief and request a formal milestone invoice directly via connect.crystalstudio@gmail.com."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the hybrid private and open-source model work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Commissioned engagements are developed inside isolated private repositories with clear handoff and licensing terms, while standalone developer utilities and research tools are published openly on GitHub."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which software licenses do Crystal Studio Labs projects use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Most open-source releases use the MIT license. InkMD is released under the PolyForm Noncommercial 1.0.0 license. Each project detail page lists its exact license."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How should security vulnerabilities be reported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Please report vulnerabilities privately to connect.crystalstudio@gmail.com following the guidelines in our organization SECURITY.md document rather than opening public GitHub issues."
                 }
               }
             ]
@@ -119,6 +204,25 @@
     </script>
   </head>
   <body>
+    <noscript>
+      <div style="max-width: 760px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif; color: #f5f5f7; background: #0c0c10; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;">
+        <h1>Crystal Studio Labs</h1>
+        <p>
+          Crystal Studio Labs is a 1–5 employee engineering studio based in Bhubaneswar, Odisha, India,
+          delivering commissioned engineering and consulting builds alongside open-source developer tools,
+          cross-platform apps, AI/ML prototypes, security utilities, and Linux software.
+        </p>
+        <p>
+          Explore <a href="/projects" style="color: #64d2ff;">Projects</a>,
+          <a href="/engineering" style="color: #64d2ff;">Engineering</a>,
+          <a href="/lab" style="color: #64d2ff;">Lab</a>,
+          <a href="/about" style="color: #64d2ff;">About</a>,
+          <a href="/connect" style="color: #64d2ff;">Connect</a>, or
+          <a href="/security" style="color: #64d2ff;">Security</a>.
+          Contact: <a href="mailto:connect.crystalstudio@gmail.com" style="color: #64d2ff;">connect.crystalstudio@gmail.com</a>.
+        </p>
+      </div>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

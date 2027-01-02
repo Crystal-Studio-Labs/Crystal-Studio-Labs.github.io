@@ -1,0 +1,228 @@
+{
+  "site": {
+    "name": "Crystal Studio Labs",
+    "url": "https://crystal-studio-labs.github.io",
+    "email": "connect.crystalstudio@gmail.com",
+    "location": "Bhubaneswar, Odisha, India",
+    "teamSize": "1–5 employees",
+    "ogImage": "https://crystal-studio-labs.github.io/og-image.jpg?v=2"
+  },
+  "routes": {
+    "/": {
+      "path": "/",
+      "title": "Crystal Studio Labs — AI/ML Engineering, Commissioned Builds & Open-Source Lab",
+      "description": "Crystal Studio Labs is a 1–5 employee engineering studio delivering commissioned builds and open-source software across AI/ML, web & cross-platform apps, cybersecurity, cloud, and Linux."
+    },
+    "/projects": {
+      "path": "/projects",
+      "title": "Projects — Crystal Studio Labs",
+      "description": "Explore Crystal Studio Labs flagship products and open-source packages across Markdown editors, PWA utilities, uptime monitoring, developer tooling, AI/ML, security, and Linux."
+    },
+    "/engineering": {
+      "path": "/engineering",
+      "title": "Engineering & Services — Crystal Studio Labs",
+      "description": "Commissioned engineering and consulting across AI/ML data systems, web & cross-platform apps, cybersecurity & cloud, and Linux tooling — structured with formal milestone invoicing."
+    },
+    "/lab": {
+      "path": "/lab",
+      "title": "Lab & R&D — Crystal Studio Labs",
+      "description": "Active research prototypes and open-source experiments from Crystal Studio Labs across encrypted networking, edge AI, full-stack operations, and systems tooling."
+    },
+    "/about": {
+      "path": "/about",
+      "title": "About — Crystal Studio Labs",
+      "description": "Learn about Crystal Studio Labs: a 1–5 employee hybrid engineering studio founded by Shuvransu Sekhar Sahoo in Bhubaneswar, Odisha, India."
+    },
+    "/connect": {
+      "path": "/connect",
+      "title": "Connect & Commission — Crystal Studio Labs",
+      "description": "Scope a commissioned engineering or consulting engagement with Crystal Studio Labs, reach official channels, and request a formal invoice via connect.crystalstudio@gmail.com."
+    },
+    "/contact": {
+      "path": "/contact",
+      "title": "Contact & Socials — Crystal Studio Labs",
+      "description": "Official social channels, direct email, founder links, and project brief builder for Crystal Studio Labs."
+    },
+    "/open-source": {
+      "path": "/open-source",
+      "title": "Open Source & Contributions — Crystal Studio Labs",
+      "description": "Public repositories, installable npm packages, GitHub Actions, license overview, and contributor guidelines for Crystal Studio Labs."
+    },
+    "/releases": {
+      "path": "/releases",
+      "title": "Releases — Crystal Studio Labs",
+      "description": "Tagged software releases across InkMD, UniRoll, MenuForge, crystalsystem.js, Argus, and crystal-auth."
+    },
+    "/security": {
+      "path": "/security",
+      "title": "Security, Privacy & Licensing — Crystal Studio Labs",
+      "description": "Responsible vulnerability disclosure, portal privacy posture, repository isolation policy, and software licensing summary for Crystal Studio Labs."
+    },
+    "/privacy": {
+      "path": "/privacy",
+      "title": "Privacy Policy — Crystal Studio Labs",
+      "description": "Portal privacy policy, zero-tracking posture, client-side brief builder details, and product-level privacy links."
+    },
+    "/terms": {
+      "path": "/terms",
+      "title": "Terms & Licensing — Crystal Studio Labs",
+      "description": "Open-source MIT and InkMD PolyForm Noncommercial 1.0.0 licensing summary, commissioned engineering terms, and disclaimers."
+    }
+  },
+  "faq": [
+    {
+      "question": "What does Crystal Studio Labs build?",
+      "answer": "Crystal Studio Labs is a 1–5 employee hybrid engineering studio delivering commissioned software builds while maintaining open-source developer tools, web and cross-platform apps, AI/ML prototypes, and Linux utilities."
+    },
+    {
+      "question": "How do organizations commission engineering or consulting work?",
+      "answer": "Select a service scope and target timeline on the Connect page to prepare a project brief and request a formal milestone invoice directly via connect.crystalstudio@gmail.com."
+    },
+    {
+      "question": "How does the hybrid private and open-source model work?",
+      "answer": "Commissioned engagements are developed inside isolated private repositories with clear handoff and licensing terms, while standalone developer utilities and research tools are published openly on GitHub."
+    },
+    {
+      "question": "Which software licenses do Crystal Studio Labs projects use?",
+      "answer": "Most open-source releases use the MIT license. InkMD is released under the PolyForm Noncommercial 1.0.0 license. Each project detail page lists its exact license."
+    },
+    {
+      "question": "How should security vulnerabilities be reported?",
+      "answer": "Please report vulnerabilities privately to connect.crystalstudio@gmail.com following the guidelines in our organization SECURITY.md document rather than opening public GitHub issues."
+    }
+  ],
+  "projects": [
+    {
+      "slug": "inkmd",
+      "title": "InkMD",
+      "description": "Local-first Markdown IDE for Web PWA, Linux, Windows, and Android with CodeMirror 6, KaTeX, Mermaid diagrams, and Google Drive sync. Released v1.0.5 under PolyForm Noncommercial 1.0.0.",
+      "category": "DeveloperApplication",
+      "operatingSystem": "Web, Linux, Windows, Android",
+      "version": "1.0.5",
+      "license": "PolyForm Noncommercial 1.0.0",
+      "url": "https://ink-md.vercel.app/"
+    },
+    {
+      "slug": "uniroll",
+      "title": "UniRoll",
+      "description": "Zero-build offline PWA for attendance roll-call management and instant PDF/image export. Released v1.0.0 under the MIT license.",
+      "category": "UtilitiesApplication",
+      "operatingSystem": "Web PWA",
+      "version": "1.0.0",
+      "license": "MIT",
+      "url": "https://uniroll.vercel.app/"
+    },
+    {
+      "slug": "crystal-heimdall",
+      "title": "Crystal Heimdall",
+      "description": "Production uptime monitoring and bidirectional health-check platform with SSE live telemetry, HMAC-SHA256 probes, W3C Web Push alerts, and TOTP 2FA.",
+      "category": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "license": "MIT",
+      "url": "https://crystal-heimdall.vercel.app"
+    },
+    {
+      "slug": "gitcraft",
+      "title": "GitCraft",
+      "description": "Next.js studio for generating, previewing, and publishing customizable GitHub profile READMEs and edge-rendered SVG cards with BYOK or Ollama AI.",
+      "category": "DeveloperApplication",
+      "operatingSystem": "Web, Docker",
+      "license": "MIT",
+      "url": "https://gitcraft-labs.vercel.app"
+    },
+    {
+      "slug": "menuforge",
+      "title": "MenuForge",
+      "description": "Bash/Shell TUI utility for generating Linux desktop launchers with GameMode, MangoHud, Gamescope, NVIDIA Prime, and Wayland/Rofi integration. Released v1.2.0.",
+      "category": "UtilitiesApplication",
+      "operatingSystem": "Linux",
+      "version": "1.2.0",
+      "license": "MIT",
+      "url": "https://crystal-studio-labs.github.io/MenuForge/"
+    },
+    {
+      "slug": "campus-relay",
+      "title": "Campus Relay",
+      "description": "Offline-capable campus operations platform built with FastAPI, PostgreSQL/Supabase, React PWA, IndexedDB outbox syncing, HMAC QR gate passes, and 8-role RBAC.",
+      "category": "BusinessApplication",
+      "operatingSystem": "Web PWA, Docker",
+      "license": "MIT",
+      "url": "https://campus-relay-project.vercel.app/"
+    },
+    {
+      "slug": "crystalsystem-js",
+      "title": "crystalsystem.js",
+      "description": "Zero-dependency Node.js system resource monitor tracking CPU, memory, disk, network, and battery metrics with alerts, CLI output, and an HTTP API.",
+      "category": "DeveloperApplication",
+      "operatingSystem": "Cross-platform (Node.js)",
+      "version": "1.0.0",
+      "license": "MIT",
+      "url": "https://www.npmjs.com/package/@crystal-studio-labs/crystalsystem.js"
+    },
+    {
+      "slug": "argus",
+      "title": "Argus",
+      "description": "3-stage AI pull request code reviewer GitHub Action (Atlas, Athena, Hermes) supporting Gemini, OpenAI, Groq, OpenRouter, and NVIDIA NIM with Mermaid architecture topology.",
+      "category": "DeveloperApplication",
+      "operatingSystem": "GitHub Actions (Node.js >=20)",
+      "version": "1.0.0",
+      "license": "MIT",
+      "url": "https://crystal-studio-labs.github.io/Argus/"
+    },
+    {
+      "slug": "krishisetu-ai",
+      "title": "KrishiSetu AI",
+      "description": "Multilingual offline-first crop diagnostics PWA powered by TensorFlow.js MobileNetV3 (28 crop diseases), OPFS caching, Web Speech API (Odia/Hindi/English), and Gemini.",
+      "category": "LifestyleApplication",
+      "operatingSystem": "Web PWA",
+      "license": "MIT",
+      "url": "https://krishi-setu-ai-seven.vercel.app/"
+    },
+    {
+      "slug": "orion-net",
+      "title": "Orion-Net",
+      "description": "Encrypted ephemeral chat room relay server built with Python WebSockets, RSA key exchange, and Fernet symmetric messaging.",
+      "category": "SecurityApplication",
+      "operatingSystem": "Cross-platform (Python 3.10+)",
+      "license": "MIT",
+      "url": "https://github.com/Crystal-Studio-Labs/Orion-Net"
+    },
+    {
+      "slug": "orion-deck",
+      "title": "Orion-Deck",
+      "description": "Terminal client companion to Orion-Net for encrypted ephemeral room communication over Python WebSockets.",
+      "category": "SecurityApplication",
+      "operatingSystem": "Cross-platform (Python 3.10+)",
+      "license": "MIT",
+      "url": "https://github.com/Crystal-Studio-Labs/Orion-Deck"
+    },
+    {
+      "slug": "crystal-auth",
+      "title": "crystal-auth",
+      "description": "Modular authentication toolkit for Node.js and Express with JWT, bcrypt, Redis sessions, TOTP MFA, OAuth 2.0, Zod validation, and an admin console.",
+      "category": "SecurityApplication",
+      "operatingSystem": "Cross-platform (Node.js)",
+      "version": "1.0.1",
+      "license": "MIT",
+      "url": "https://www.npmjs.com/package/crystal-auth"
+    },
+    {
+      "slug": "crystal-scrims-manager",
+      "title": "Crystal Scrims Manager",
+      "description": "Tournament and scrim management prototype combining a Discord.js v14 bot, Drizzle ORM, Canvas scorecards, and a React/Vite web dashboard.",
+      "category": "UtilitiesApplication",
+      "operatingSystem": "Web, Discord",
+      "license": "MIT",
+      "url": "https://github.com/Crystal-Studio-Labs/Crystal-Scrims-Manager"
+    },
+    {
+      "slug": "crystal-uptime",
+      "title": "Crystal Uptime",
+      "description": "Discord-integrated uptime monitor built with Node.js, Express, Knex, and Vite — the earlier open-source predecessor to Crystal Heimdall.",
+      "category": "DeveloperApplication",
+      "operatingSystem": "Web, Discord (Node.js)",
+      "license": "MIT",
+      "url": "https://github.com/Crystal-Studio-Labs/Crystal-Uptime"
+    }
+  ]
+}

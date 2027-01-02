@@ -1,20 +1,25 @@
 {
   "name": "Crystal Studio Labs",
-  "short_name": "CrystalStudio",
-  "description": "Autonomous Systems, Developer Tooling & Resilient Architectures",
+  "short_name": "CSL",
+  "description": "1–5 employee engineering studio delivering commissioned builds and open-source software across AI/ML, web & cross-platform apps, cybersecurity, cloud, and Linux.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A0D12",
-  "theme_color": "#00F0FF",
+  "background_color": "#050507",
+  "theme_color": "#050507",
   "icons": [
     {
-      "src": "/crystal-studio-labs-logo.png",
-      "sizes": "800x800",
+      "src": "/csl-mark-96.png",
+      "sizes": "96x96",
       "type": "image/png"
     },
     {
       "src": "/apple-touch-icon.png",
       "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/crystal-studio-labs-logo.png",
+      "sizes": "800x800",
       "type": "image/png"
     }
   ]

@@ -3,11 +3,14 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Crystal Studio Labs — Developer Studio & Experiments Lab",
+  "description": "Crystal Studio Labs — AI/ML Engineering, Commissioned Builds & Open-Source Lab",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -b && vite build && node scripts/prerender-routes.mjs",
+    "preview": "vite preview",
+    "check:seo": "node scripts/check-seo.mjs",
+    "verify": "npm run typecheck && npm run build && npm run check:seo"
   },
   "dependencies": {
     "framer-motion": "^12.4.7",

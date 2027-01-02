@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://crystal-studio-labs.github.io/sitemap-index.xml
+Sitemap: https://crystal-studio-labs.github.io/sitemap.xml
+# LLM-friendly index: https://crystal-studio-labs.github.io/llms.txt

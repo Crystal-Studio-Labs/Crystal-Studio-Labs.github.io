@@ -1,198 +1,286 @@
-import { motion } from 'framer-motion';
-import { Briefcase, FileText, FlaskConical, GitPullRequest, Users } from 'lucide-react';
+import { m } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { StudioCarousel } from '../components/StudioCarousel';
+import { CopyCommand } from '../components/CopyCommand';
+import { FaqAccordion } from '../components/FaqAccordion';
+import { HeroCarousel } from '../components/HeroCarousel';
+import { PageMeta } from '../components/PageMeta';
+import { ProjectCard } from '../components/ProjectCard';
+import { ProjectLedgerRow } from '../components/ProjectLedgerRow';
+import { Reveal } from '../components/Reveal';
+import { CATALOG_PROJECTS, FLAGSHIP_PROJECTS } from '../data/projects';
+import { DELIVERY_STEPS, FAQ_ITEMS, ROUTE_META, STUDIO } from '../data/studio';
 
-const DELIVERY_PROCESS = [
-  {
-    step: '01',
-    title: 'Discovery & Scope',
-    desc: 'We define clear deliverables, technical requirements, timeline, and a transparent fixed or milestone-based invoice.'
-  },
-  {
-    step: '02',
-    title: 'Architecture & Prototype',
-    desc: 'Rapid system design, repository setup, and an early working prototype so you can validate direction fast.'
-  },
-  {
-    step: '03',
-    title: 'Engineering & QA',
-    desc: 'Clean, tested implementation with regular progress updates, security checks, and performance verification.'
-  },
-  {
-    step: '04',
-    title: 'Deployment & Handoff',
-    desc: 'Production deployment, full source-code ownership, documentation, and final invoice settlement.'
-  }
-];
+const EASE = [0.22, 1, 0.36, 1] as const;
+const TOP_CATALOG_SLUGS = ['argus', 'krishisetu-ai', 'orion-net', 'crystal-auth'];
+
+function getBentoSpanClass(span: number | undefined, index: number): string {
+  if (span === 8) return 'bento-span-8';
+  if (span === 4) return 'bento-span-4';
+  if (span === 6) return 'bento-span-6';
+  // Balanced fallback so 6 items form clean 12-col desktop rows (8+4, 6+6, 4+8)
+  const pattern = ['bento-span-8', 'bento-span-4', 'bento-span-6', 'bento-span-6', 'bento-span-4', 'bento-span-8'];
+  return pattern[index % pattern.length];
+}
 
 export function HomePage() {
+  const meta = ROUTE_META['/'];
+  const featuredCatalog = CATALOG_PROJECTS.filter((project) =>
+    TOP_CATALOG_SLUGS.includes(project.slug)
+  );
+  const crystalsystem = CATALOG_PROJECTS.find((project) => project.slug === 'crystalsystem-js');
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
+    <m.div
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ type: 'spring', stiffness: 220, damping: 24 }}
+      transition={{ duration: 0.35, ease: EASE }}
     >
-      {/* Hero */}
-      <section
-        style={{
-          textAlign: 'center',
-          maxWidth: 900,
-          minHeight: 'clamp(52vh, 66vh, 720px)',
-          margin: '0 auto clamp(3rem, 7vw, 5.5rem)',
-          padding: 'clamp(2rem, 5vw, 4rem) 0',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center'
-        }}
-      >
-        <div className="glass-pill" style={{ marginBottom: '1.85rem', padding: '0.48rem 1.15rem' }}>
-          <span
-            style={{
-              width: 7,
-              height: 7,
-              borderRadius: '50%',
-              background: 'var(--accent-purple)',
-              boxShadow: '0 0 10px var(--accent-purple)'
-            }}
-          />
-          PRIVATE STUDIO · CONSULTING · OPEN-SOURCE COMMUNITY
-        </div>
+      <PageMeta title={meta.title} description={meta.description} canonicalPath="/" />
 
-        <h1
-          style={{
-            fontSize: 'clamp(2.6rem, 6.4vw, 4.75rem)',
-            fontWeight: 800,
-            letterSpacing: '-0.04em',
-            lineHeight: 1.06,
-            marginBottom: '1.65rem'
-          }}
-        >
-          AI/ML, Custom Engineering &amp;{' '}
-          <span className="gradient-text">Open-Source Collective.</span>
-        </h1>
+      {/* Full-Bleed Hero with Background Carousel (OSCC-inspired structure, Apple Liquid Glass B&W) */}
+      <section className="hero-stage" aria-labelledby="hero-heading">
+        <HeroCarousel />
+        <div className="container hero-foreground">
+          <div style={{ maxWidth: 780 }}>
+            <p className="eyebrow" style={{ marginBottom: '1.25rem' }}>
+              STUDIO · COMMISSIONED ENGINEERING · OPEN SOURCE
+            </p>
 
-        <p
-          style={{
-            fontSize: 'clamp(1.05rem, 1.9vw, 1.22rem)',
-            color: 'var(--text-secondary)',
-            maxWidth: 680,
-            lineHeight: 1.72,
-            marginBottom: '2.75rem'
-          }}
-        >
-          Crystal Studio Labs is a student-founded AI/ML studio and growing developer collective—delivering
-          commissioned software, building open-source experiments, and expanding into cybersecurity,
-          cloud, DevOps, and Linux as new teammates join.
-        </p>
+            <h1 id="hero-heading" className="display-h1" style={{ marginBottom: '1.35rem' }}>
+              Engineering software with clarity, speed, and restraint.
+            </h1>
 
-        <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-          <Link to="/connect" className="glass-btn glass-btn-primary">
-            <FileText size={16} />
-            Request Quote / Invoice
-          </Link>
-          <Link to="/experiments" className="glass-btn">
-            <FlaskConical size={16} />
-            Experiments Lab
-          </Link>
+            <p className="lead-text" style={{ maxWidth: 620, marginBottom: '2.25rem' }}>
+              Crystal Studio Labs is a focused engineering studio ({STUDIO.teamSize}) pairing private
+              commissioned systems with public open-source releases across AI/ML, web &amp;
+              cross-platform apps, security, cloud, and Linux.
+            </p>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'center' }}>
+              <Link to="/projects" className="btn btn-primary">
+                Explore Projects
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link to="/contact" className="btn btn-secondary">
+                Contact &amp; Quote
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Animated Liquid Glass Carousel */}
-      <StudioCarousel />
+      {/* Flagship Bento Grid */}
+      <section className="section-tight" aria-labelledby="flagship-heading">
+        <div className="container">
+          <Reveal>
+            <div className="section-header section-header-row">
+              <div>
+                <p className="eyebrow" style={{ marginBottom: '0.65rem' }}>
+                  FLAGSHIP RELEASES
+                </p>
+                <h2 id="flagship-heading" className="section-h2">
+                  Built to ship and hold up.
+                </h2>
+              </div>
+              <Link to="/projects" className="btn-link">
+                View full catalog
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
 
-      {/* How We Handle Client Projects */}
-      <section className="responsive-section-gap">
-        <div style={{ marginBottom: 'clamp(1.75rem, 4vw, 2.75rem)' }}>
-          <span className="glass-pill" style={{ marginBottom: '0.95rem' }}>
-            CLIENT DELIVERY &amp; INVOICING
-          </span>
-          <h2 style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.65rem)', letterSpacing: '-0.03em' }}>
-            How We Handle Projects
-          </h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: 640, marginTop: '0.75rem', lineHeight: 1.7, fontSize: '1.02rem' }}>
-            Structured, transparent execution from initial brief to production handoff and formal invoicing.
-          </p>
+          <div className="bento-grid">
+            {FLAGSHIP_PROJECTS.map((project, index) => (
+              <Reveal
+                key={project.slug}
+                delay={index * 0.04}
+                className={getBentoSpanClass(project.bentoSpan, index)}
+                style={{ display: 'flex', flexDirection: 'column' }}
+              >
+                <ProjectCard project={project} />
+              </Reveal>
+            ))}
+          </div>
         </div>
+      </section>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-            gap: 'clamp(1rem, 2.5vw, 1.5rem)'
-          }}
-        >
-          {DELIVERY_PROCESS.map((item) => (
-            <article
-              key={item.step}
-              className="liquid-card responsive-card"
-              style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', minHeight: 200 }}
-            >
-              <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--accent-blue)' }}>
-                STEP {item.step}
-              </span>
-              <h3 style={{ fontSize: '1.12rem', letterSpacing: '-0.02em' }}>{item.title}</h3>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.58 }}>
-                {item.desc}
+      {/* Open-Source Ecosystem Strip */}
+      <section className="section" aria-labelledby="ecosystem-heading">
+        <div className="container">
+          <Reveal>
+            <div className="section-header">
+              <p className="eyebrow" style={{ marginBottom: '0.65rem' }}>
+                OPEN-SOURCE ECOSYSTEM
               </p>
-            </article>
-          ))}
+              <h2 id="ecosystem-heading" className="section-h2" style={{ marginBottom: '0.8rem' }}>
+                Packages, actions, and active R&amp;D.
+              </h2>
+              <p className="lead-text" style={{ maxWidth: 640 }}>
+                Lightweight libraries, GitHub Actions, and applied experiments published openly for
+                developers to inspect, run, and build on.
+              </p>
+            </div>
+          </Reveal>
+
+          {crystalsystem && (
+            <Reveal delay={0.05}>
+              <div
+                className="surface-panel"
+                style={{
+                  marginBottom: '2rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1rem'
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '0.75rem'
+                  }}
+                >
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
+                      <span className="pill pill-released">{crystalsystem.maturity}</span>
+                      <span className="pill pill-neutral">{crystalsystem.license}</span>
+                    </div>
+                    <h3 style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>
+                      {crystalsystem.title}
+                    </h3>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginTop: '0.25rem' }}>
+                      {crystalsystem.tagline}
+                    </p>
+                  </div>
+                  <Link to={`/projects/${crystalsystem.slug}`} className="btn-link">
+                    Package details
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+
+                <CopyCommand
+                  command={
+                    crystalsystem.installCmd ?? 'npm install @crystal-studio-labs/crystalsystem.js'
+                  }
+                  label="Install"
+                />
+              </div>
+            </Reveal>
+          )}
+
+          <Reveal delay={0.08}>
+            <div className="hairline-list">
+              {featuredCatalog.map((project) => (
+                <ProjectLedgerRow key={project.slug} project={project} />
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Studio Pillars */}
-      <section
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-          gap: 'clamp(1.25rem, 2.5vw, 1.75rem)',
-          marginBottom: '2rem'
-        }}
-      >
-        {[
-          {
-            icon: <Briefcase size={19} color="#ffffff" />,
-            title: 'Commissioned Engineering',
-            body: 'End-to-end AI/ML systems, web platforms, and custom software delivered with formal scoping and invoicing.'
-          },
-          {
-            icon: <GitPullRequest size={19} color="#ffffff" />,
-            title: 'Open-Source Contributions',
-            body: 'Private org at the core, with public repositories where external contributors can ship code.'
-          },
-          {
-            icon: <Users size={19} color="#ffffff" />,
-            title: 'Focused Studio Team',
-            body: 'A compact engineering team (1–5 employees) shipping commissioned software and open-source tools.'
-          }
-        ].map((item) => (
-          <article
-            key={item.title}
-            className="liquid-card responsive-card"
-            style={{ display: 'flex', flexDirection: 'column', gap: '1.05rem', minHeight: 220 }}
-          >
+      {/* How We Engineer & Deliver */}
+      <section className="section-tight" aria-labelledby="delivery-heading">
+        <div className="container">
+          <Reveal>
+            <div className="section-header section-header-row">
+              <div>
+                <p className="eyebrow" style={{ marginBottom: '0.65rem' }}>
+                  PROCESS &amp; DELIVERY
+                </p>
+                <h2 id="delivery-heading" className="section-h2">
+                  How we engineer and deliver.
+                </h2>
+              </div>
+              <Link to="/engineering" className="btn-link">
+                Engineering practices
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="four-col">
+            {DELIVERY_STEPS.map((item, idx) => (
+              <Reveal key={item.step} delay={idx * 0.04}>
+                <article
+                  className="card"
+                  style={{ height: '100%', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
+                >
+                  <span className="mono tabular" style={{ fontSize: '0.78rem', color: 'var(--accent-blue)' }}>
+                    STEP {item.step}
+                  </span>
+                  <h3 style={{ fontSize: '1.1rem', color: 'var(--text-primary)' }}>{item.title}</h3>
+                  <p style={{ fontSize: '0.93rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                    {item.summary}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Studio FAQ (1:1 mirror of FAQPage JSON-LD) */}
+      <section className="section" aria-labelledby="faq-heading">
+        <div className="container" style={{ maxWidth: 860 }}>
+          <Reveal>
+            <div className="section-header">
+              <p className="eyebrow" style={{ marginBottom: '0.65rem' }}>
+                FREQUENTLY ASKED
+              </p>
+              <h2 id="faq-heading" className="section-h2">
+                Straight answers.
+              </h2>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.05}>
+            <FaqAccordion items={FAQ_ITEMS} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Calm Bottom CTA */}
+      <section className="section-tight" aria-labelledby="cta-heading">
+        <div className="container">
+          <Reveal>
             <div
+              className="surface-panel"
               style={{
-                width: 42,
-                height: 42,
-                borderRadius: '14px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(255, 255, 255, 0.18)'
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '1.5rem',
+                maxWidth: 860,
+                margin: '0 auto',
+                textAlign: 'left'
               }}
             >
-              {item.icon}
+              <div>
+                <p className="eyebrow" style={{ marginBottom: '0.65rem' }}>
+                  COMMISSIONED ENGINEERING · CONSULTING
+                </p>
+                <h2 id="cta-heading" className="section-h2" style={{ marginBottom: '0.75rem' }}>
+                  Have a system to build or audit?
+                </h2>
+                <p className="lead-text" style={{ maxWidth: 600 }}>
+                  Share a scope and target timeline to receive a structured project brief and
+                  milestone-based invoice estimate.
+                </p>
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'center' }}>
+                <Link to="/connect" className="btn btn-primary">
+                  Start a Brief
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <CopyCommand command={STUDIO.email} label="Email" />
+              </div>
             </div>
-            <h3 style={{ fontSize: '1.15rem', letterSpacing: '-0.02em' }}>{item.title}</h3>
-            <p style={{ fontSize: '0.93rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-              {item.body}
-            </p>
-          </article>
-        ))}
+          </Reveal>
+        </div>
       </section>
-    </motion.div>
+    </m.div>
   );
 }

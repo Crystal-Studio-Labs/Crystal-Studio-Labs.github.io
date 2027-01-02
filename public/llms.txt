@@ -1,0 +1,53 @@
+# Crystal Studio Labs
+
+> Crystal Studio Labs is a 1–5 employee hybrid engineering studio in Bhubaneswar, Odisha, India, delivering commissioned engineering and consulting builds alongside open-source developer tools, cross-platform apps, AI/ML prototypes, security utilities, and Linux software.
+
+Base URL: https://crystal-studio-labs.github.io
+Contact: connect.crystalstudio@gmail.com
+GitHub: https://github.com/Crystal-Studio-Labs
+LinkedIn: https://www.linkedin.com/company/crystal-studio-labs/
+Status: https://crystal-heimdall.vercel.app
+
+## Studio Pages
+
+- [Home](https://crystal-studio-labs.github.io/): Studio overview, flagship products bento grid, open-source ecosystem highlights, delivery process, and FAQ.
+- [Projects](https://crystal-studio-labs.github.io/projects): Explore Crystal Studio Labs flagship products and open-source packages across Markdown editors, PWA utilities, uptime monitoring, developer tooling, AI/ML, security, and Linux.
+- [Engineering & Services](https://crystal-studio-labs.github.io/engineering): Commissioned engineering and consulting across AI/ML data systems, web & cross-platform apps, cybersecurity & cloud, and Linux tooling — structured with formal milestone invoicing.
+- [Lab & R&D](https://crystal-studio-labs.github.io/lab): Active research prototypes and open-source experiments from Crystal Studio Labs across encrypted networking, edge AI, full-stack operations, and systems tooling.
+- [About](https://crystal-studio-labs.github.io/about): Learn about Crystal Studio Labs: a 1–5 employee hybrid engineering studio founded by Shuvransu Sekhar Sahoo in Bhubaneswar, Odisha, India.
+- [Connect & Commission](https://crystal-studio-labs.github.io/connect): Scope a commissioned engineering or consulting engagement with Crystal Studio Labs, reach official channels, and request a formal invoice via connect.crystalstudio@gmail.com.
+- [Contact & Socials](https://crystal-studio-labs.github.io/contact): Official social channels, direct email, founder links, and project brief builder for Crystal Studio Labs.
+- [Open Source & Contributions](https://crystal-studio-labs.github.io/open-source): Public repositories, installable npm packages, GitHub Actions, license overview, and contributor guidelines for Crystal Studio Labs.
+- [Releases](https://crystal-studio-labs.github.io/releases): Tagged software releases across InkMD, UniRoll, MenuForge, crystalsystem.js, Argus, and crystal-auth.
+- [Security, Privacy & Licensing](https://crystal-studio-labs.github.io/security): Responsible vulnerability disclosure, portal privacy posture, repository isolation policy, and software licensing summary for Crystal Studio Labs.
+- [Privacy Policy](https://crystal-studio-labs.github.io/privacy): Portal privacy policy, zero-tracking posture, client-side brief builder details, and product-level privacy links.
+- [Terms & Licensing](https://crystal-studio-labs.github.io/terms): Open-source MIT and InkMD PolyForm Noncommercial 1.0.0 licensing summary, commissioned engineering terms, and disclaimers.
+
+## Software & Open-Source Projects
+
+- [InkMD](https://crystal-studio-labs.github.io/projects/inkmd): Local-first Markdown IDE for Web PWA, Linux, Windows, and Android with CodeMirror 6, KaTeX, Mermaid diagrams, and Google Drive sync. Released v1.0.5 under PolyForm Noncommercial 1.0.0.
+- [UniRoll](https://crystal-studio-labs.github.io/projects/uniroll): Zero-build offline PWA for attendance roll-call management and instant PDF/image export. Released v1.0.0 under the MIT license.
+- [Crystal Heimdall](https://crystal-studio-labs.github.io/projects/crystal-heimdall): Production uptime monitoring and bidirectional health-check platform with SSE live telemetry, HMAC-SHA256 probes, W3C Web Push alerts, and TOTP 2FA.
+- [GitCraft](https://crystal-studio-labs.github.io/projects/gitcraft): Next.js studio for generating, previewing, and publishing customizable GitHub profile READMEs and edge-rendered SVG cards with BYOK or Ollama AI.
+- [MenuForge](https://crystal-studio-labs.github.io/projects/menuforge): Bash/Shell TUI utility for generating Linux desktop launchers with GameMode, MangoHud, Gamescope, NVIDIA Prime, and Wayland/Rofi integration. Released v1.2.0.
+- [Campus Relay](https://crystal-studio-labs.github.io/projects/campus-relay): Offline-capable campus operations platform built with FastAPI, PostgreSQL/Supabase, React PWA, IndexedDB outbox syncing, HMAC QR gate passes, and 8-role RBAC.
+- [crystalsystem.js](https://crystal-studio-labs.github.io/projects/crystalsystem-js): Zero-dependency Node.js system resource monitor tracking CPU, memory, disk, network, and battery metrics with alerts, CLI output, and an HTTP API.
+- [Argus](https://crystal-studio-labs.github.io/projects/argus): 3-stage AI pull request code reviewer GitHub Action (Atlas, Athena, Hermes) supporting Gemini, OpenAI, Groq, OpenRouter, and NVIDIA NIM with Mermaid architecture topology.
+- [KrishiSetu AI](https://crystal-studio-labs.github.io/projects/krishisetu-ai): Multilingual offline-first crop diagnostics PWA powered by TensorFlow.js MobileNetV3 (28 crop diseases), OPFS caching, Web Speech API (Odia/Hindi/English), and Gemini.
+- [Orion-Net](https://crystal-studio-labs.github.io/projects/orion-net): Encrypted ephemeral chat room relay server built with Python WebSockets, RSA key exchange, and Fernet symmetric messaging.
+- [Orion-Deck](https://crystal-studio-labs.github.io/projects/orion-deck): Terminal client companion to Orion-Net for encrypted ephemeral room communication over Python WebSockets.
+- [crystal-auth](https://crystal-studio-labs.github.io/projects/crystal-auth): Modular authentication toolkit for Node.js and Express with JWT, bcrypt, Redis sessions, TOTP MFA, OAuth 2.0, Zod validation, and an admin console.
+- [Crystal Scrims Manager](https://crystal-studio-labs.github.io/projects/crystal-scrims-manager): Tournament and scrim management prototype combining a Discord.js v14 bot, Drizzle ORM, Canvas scorecards, and a React/Vite web dashboard.
+- [Crystal Uptime](https://crystal-studio-labs.github.io/projects/crystal-uptime): Discord-integrated uptime monitor built with Node.js, Express, Knex, and Vite — the earlier open-source predecessor to Crystal Heimdall.
+
+## Governance & Policies
+
+- [Security Policy](https://github.com/Crystal-Studio-Labs/.github/blob/main/SECURITY.md): Responsible vulnerability disclosure and reporting procedure.
+- [Contributing Guide](https://github.com/Crystal-Studio-Labs/.github/blob/main/CONTRIBUTING.md): Guidelines for collaborating on public repositories.
+- [Code of Conduct](https://github.com/Crystal-Studio-Labs/.github/blob/main/CODE_OF_CONDUCT.md): Expected standards across Crystal Studio Labs public spaces.
+
+## Optional
+
+- [Sitemap](https://crystal-studio-labs.github.io/sitemap.xml): Complete XML index of canonical studio routes and project pages.
+- [Discord Community](https://discord.gg/EdbUJHNv9J): Public community and updates channel.
+- [InkMD on itch.io](https://crystalstudiolabs.itch.io/inkmd): Distribution page for InkMD desktop and mobile builds.
