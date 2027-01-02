@@ -1,6 +1,7 @@
 import { m } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { AnimeStagger } from '../components/AnimeStagger';
 import { CopyCommand } from '../components/CopyCommand';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { HeroCarousel } from '../components/HeroCarousel';
@@ -42,31 +43,33 @@ export function HomePage() {
       <section className="hero-stage" aria-labelledby="hero-heading">
         <HeroCarousel />
         <div className="container hero-foreground">
-          <div style={{ maxWidth: 780 }}>
-            <p className="eyebrow" style={{ marginBottom: '1.25rem' }}>
-              STUDIO · COMMISSIONED ENGINEERING · OPEN SOURCE
-            </p>
+          <AnimeStagger delay={60} staggerMs={80} duration={700} translateY={22}>
+            <div style={{ maxWidth: 780 }}>
+              <p className="eyebrow" data-anime style={{ marginBottom: '1.25rem' }}>
+                STUDIO · COMMISSIONED ENGINEERING · OPEN SOURCE
+              </p>
 
-            <h1 id="hero-heading" className="display-h1" style={{ marginBottom: '1.35rem' }}>
-              Engineering software with clarity, speed, and restraint.
-            </h1>
+              <h1 id="hero-heading" className="display-h1" data-anime style={{ marginBottom: '1.35rem' }}>
+                Engineering software with clarity, speed, and restraint.
+              </h1>
 
-            <p className="lead-text" style={{ maxWidth: 620, marginBottom: '2.25rem' }}>
-              Crystal Studio Labs is a focused engineering studio ({STUDIO.teamSize}) pairing private
-              commissioned systems with public open-source releases across AI/ML, web &amp;
-              cross-platform apps, security, cloud, and Linux.
-            </p>
+              <p className="lead-text" data-anime style={{ maxWidth: 620, marginBottom: '2.25rem' }}>
+                Crystal Studio Labs is a focused engineering studio ({STUDIO.teamSize}) pairing private
+                commissioned systems with public open-source releases across AI/ML, web &amp;
+                cross-platform apps, security, cloud, and Linux.
+              </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'center' }}>
-              <Link to="/projects" className="btn btn-primary">
-                Explore Projects
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <Link to="/contact" className="btn btn-secondary">
-                Contact &amp; Quote
-              </Link>
+              <div data-anime style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'center' }}>
+                <Link to="/projects" className="btn btn-primary">
+                  Explore Projects
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <Link to="/contact" className="btn btn-secondary">
+                  Contact &amp; Quote
+                </Link>
+              </div>
             </div>
-          </div>
+          </AnimeStagger>
         </div>
       </section>
 
