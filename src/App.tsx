@@ -5,6 +5,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { PageTransition } from './components/PageTransition';
 import { PlasmaBackground } from './components/PlasmaBackground';
 import { ScrollToTop } from './components/ScrollToTop';
 
@@ -123,25 +124,29 @@ export default function App() {
 
             <main id="main-content" tabIndex={-1}>
               <Suspense fallback={<RouteFallback />}>
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/projects" element={<ProjectsPage />} />
-                  <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-                  <Route path="/engineering" element={<EngineeringPage />} />
-                  <Route path="/lab" element={<ExperimentsPage />} />
-                  <Route path="/experiments" element={<Navigate to="/lab" replace />} />
-                  <Route path="/about" element={<AboutPage />} />
-                  <Route path="/connect" element={<ConnectPage />} />
-                  <Route path="/contact" element={<ConnectPage />} />
-                  <Route path="/open-source" element={<OpenSourcePage />} />
-                  <Route path="/get-involved" element={<Navigate to="/open-source" replace />} />
-                  <Route path="/releases" element={<ReleasesPage />} />
-                  <Route path="/changelog" element={<Navigate to="/releases" replace />} />
-                  <Route path="/security" element={<SecurityPage />} />
-                  <Route path="/privacy" element={<PrivacyPage />} />
-                  <Route path="/terms" element={<TermsPage />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Routes>
+                <PageTransition>
+                  {(displayLocation) => (
+                    <Routes location={displayLocation}>
+                      <Route path="/" element={<HomePage />} />
+                      <Route path="/projects" element={<ProjectsPage />} />
+                      <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+                      <Route path="/engineering" element={<EngineeringPage />} />
+                      <Route path="/lab" element={<ExperimentsPage />} />
+                      <Route path="/experiments" element={<Navigate to="/lab" replace />} />
+                      <Route path="/about" element={<AboutPage />} />
+                      <Route path="/connect" element={<ConnectPage />} />
+                      <Route path="/contact" element={<ConnectPage />} />
+                      <Route path="/open-source" element={<OpenSourcePage />} />
+                      <Route path="/get-involved" element={<Navigate to="/open-source" replace />} />
+                      <Route path="/releases" element={<ReleasesPage />} />
+                      <Route path="/changelog" element={<Navigate to="/releases" replace />} />
+                      <Route path="/security" element={<SecurityPage />} />
+                      <Route path="/privacy" element={<PrivacyPage />} />
+                      <Route path="/terms" element={<TermsPage />} />
+                      <Route path="*" element={<NotFoundPage />} />
+                    </Routes>
+                  )}
+                </PageTransition>
               </Suspense>
             </main>
 
